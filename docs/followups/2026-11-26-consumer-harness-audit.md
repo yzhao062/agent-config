@@ -93,9 +93,12 @@ The maintainer sorted the findings by whether they can go wrong unnoticed and ho
 - The Agy `prun` dispatcher adopts a result that the worker wrote under a mistyped path its final response names.
 - The `prun` references describe the auto-mode entry for the Agy and Codex dispatchers. The maintainer's machine-local entry now covers them.
 
+**Fixed after the release (2026-11-28).**
+
+- F5, a safeguard refusal labelled a model mismatch (one case; the coordinator still told the user the review was refused). agent-config `62a331e` leaves `<synthetic>` out of the model list in `agent_models.py actual`, so a replay of that review reads `actual=claude-opus-5-5` and prints `MODEL-REFUSAL family=claude refusals=1` on stderr. A session refused before any model turn still reads `actual=unknown` with `MODEL-UNVERIFIED`.
+
 **Recorded, not fixed.** Each of these is rare, cosmetic, or a rule that agents skip without harm.
 
-- F5. A safeguard refusal is labelled a model mismatch (one case). The coordinator still told the user the review was refused.
 - Two live `/vet` loops in one repository share the repo-root `Review-<Reviewer>.md` names (one case). Check 3 caught it.
 - A dispatcher killed with its parent leaves its staged snapshot behind (one case).
 - The `[banner-gate]` re-fire advisories are log noise only.
