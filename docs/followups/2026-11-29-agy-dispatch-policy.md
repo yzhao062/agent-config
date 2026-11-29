@@ -16,6 +16,8 @@ A post circulating on 2026-11-28 says that from Antigravity CLI 1.5.17, Google d
 
 No change. `/vet` and `prun` keep dispatching Agy on the consumer sign-in, as they have so far. The maintainer's reasoning: Google's own policy keeps changing, so the setup changes only on explicit notice from Google.
 
+A follow-up the same day asked whether moving agy to the maintainer's second account, a member of the same family group, would reduce the risk to the main Google Account. The evidence does not establish that it would. The family shares one Antigravity quota, and unverified forum reports describe Antigravity suspensions reaching several members of a family group, including a family manager, without establishing what triggered them. In personal posts on 2026-11-29, Google employees described Antigravity Terms enforcement as disabling Antigravity only, not the Google Account; the posts do not amend the terms and do not mention family groups. agy remained on the main account. The evidence and its limits are in [second-account-risk.md](2026-11-29-agy-dispatch-policy/second-account-risk.md).
+
 ## Evidence
 
 ### E1. What Google says the higher rate covers
