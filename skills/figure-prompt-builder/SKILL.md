@@ -134,8 +134,8 @@ Before drafting the final prompt, distill a figure brief with:
 - required boxes, actors, or stages
 - required arrows or dependencies
 - reference-to-design mapping: gallery IDs, confirmed qualities to imitate, their concrete treatment, and qualities to avoid
-- suggested layout
-- short in-figure text
+- visual question per candidate and any selected or required layout
+- in-figure terms, conditions, and evidence
 - caption draft
 - recommended downstream generation path
 - recommended file or asset destinations
@@ -150,7 +150,7 @@ restrained illustrative cues when those cues improve readability.
 
 ### 5. Choose The Downstream Generation Path Before Writing The Prompt
 
-For Yue Zhao's new paper/proposal overviews, new standalone mechanism figures, and substantial redesigns, apply the concept-selection gate in `editable-figure`: plan the requested set of structurally different whole-figure image-generation concepts followed by author selection before editable reconstruction. An object asset sheet or a code-rendered box layout does not complete that stage. Keep a prompt-only request prompt-only, while making this intended downstream sequence explicit. Use `editable-figure`'s scoped exceptions for accepted-layout edits, small insets within accepted figures, exact supplied-layout reproduction, and explicitly requested native-only drafts; do not launch extra generators without authorization.
+For Yue Zhao's new paper/proposal overviews, new standalone mechanism figures, and substantial redesigns, apply the concept-selection gate in `editable-figure`: prepare an independent prompt and gallery mapping for each visual direction, keeping geometry open during exploration, and plan the requested set of whole-figure concepts that explore the same scientific takeaway through different viewpoints, organizing forms, or reading paths followed by author selection before editable reconstruction. An object asset sheet or a code-rendered box layout does not complete that stage. Keep a prompt-only request prompt-only, while making this intended downstream sequence explicit. Use `editable-figure`'s scoped exceptions for accepted-layout edits, small insets within accepted figures, exact supplied-layout reproduction, and explicitly requested native-only drafts; do not launch extra generators without authorization.
 
 Do not over-prioritize format purity. First choose the prompt and tool path
 most likely to yield a strong final figure within the user's time, tooling,
@@ -179,15 +179,15 @@ Prefer editable local sources when:
 
 Once the path is clear, produce one copy-ready prompt pack for that path.
 
-### 6. Format One Prompt The Model Can Actually Use
+### 6. Format Prompts The Model Can Actually Use
 
 When the downstream path uses an outside image model, do not dump the entire
 figure brief into the model. Produce:
 
 1. a short local source-of-truth note for the repo
-2. one model-neutral prompt meant to be copied into the outside tool
+2. one model-neutral prompt per direction meant to be copied into the outside tool
 
-That prompt should be self-contained and visually directive, but not overloaded
+Each prompt should be self-contained and visually directive, but not overloaded
 with internal reasoning, review rubrics, or repo-specific workflow notes.
 
 Use the cross-model guidance in `references/prompt-design.md`. The prompt
@@ -195,7 +195,7 @@ should usually contain these layers in this order:
 
 - figure type and core message
 - reviewer takeaway
-- required layout and semantic elements
+- the relationship to show, any selected or required layout, and the terms or evidence needed to interpret it
 - required arrows or dependencies
 - style references: gallery images when supported, plus transferable qualities in words
 - visual-quality layer
@@ -248,7 +248,7 @@ Useful delta instructions include:
 - keep the current layered layout but enlarge all labels by 20%
 - preserve the left-to-right flow and simplify the icon set
 - keep the composition and color roles, but make the causal arrows explicit
-- keep the overall structure and replace decorative art with cleaner schematics
+- retain the action shown and simplify details that distract from it
 
 Do not force a rebuild just because the output is raster or not locally
 editable. Rebuild only when the figure still fails the user's actual quality or
@@ -283,7 +283,7 @@ When drafting local skeletons or cleanup plans:
 - route arrows deliberately; avoid diagonals that create visual confusion
 - prefer grouped regions, icon badges, and 1-2 accent shapes over decorative
   clutter
-- keep in-figure text short enough that later style polishing remains easy
+- preserve the terms and evidence needed to interpret the picture when shortening labels
 
 ### 9. Write Outputs Into Stable Locations When The Workspace Has Them
 

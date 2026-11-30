@@ -42,13 +42,13 @@ reference images to downstream prompts when supported. Compare generated
 output against this mapping and revise missing qualities; for prompt-only
 work, check that the mapping reaches the final prompt.
 
-## Suggested Layout
+## Visual Question and Layout
 
-Describe left-to-right, top-to-bottom, layered, or other layout logic.
+Describe the visual question for each direction. Specify geometry when selected or required.
 
 ## In-Figure Text
 
-List the short labels or box text that should appear in the figure.
+List the terms, conditions, or results the reader needs to interpret the picture.
 
 ## Caption Draft
 
