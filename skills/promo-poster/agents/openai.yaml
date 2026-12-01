@@ -1,0 +1,4 @@
+interface:
+  display_name: "Promo Poster"
+  short_description: "Make a promotional poster image for a project, paper, tool, event or call, from HTML with a generated visual and the project's logo"
+  default_prompt: "Use $promo-poster to make a promotional poster image for this project: ask the language and platform, write and freeze short copy, read the project site for facts and its logo, show several quick drafts on a contact sheet, refine the pick, and check it with render_check.py. Look for the skill at skills/promo-poster/SKILL.md first, then .claude/skills/promo-poster/SKILL.md, then .agent-config/repo/skills/promo-poster/SKILL.md."

@@ -1,4 +1,4 @@
-"""Render a demo-video site frame by frame in headless Chromium and encode it as H.264.
+"""Render a promo-video site frame by frame in headless Chromium and encode it as H.264.
 
     python render.py SITE --stills 2,9.5,21 OUTDIR       PNG stills at those seconds
     python render.py SITE --video OUT.mp4 [--fps 30]     every frame, piped to ffmpeg (libx264, CRF 18, yuv420p)

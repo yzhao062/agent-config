@@ -1,9 +1,9 @@
 ---
-name: demo-video
+name: promo-video
 description: Make a short landscape demo or promo video of a code library or tool, for X, LinkedIn or a README, entirely from code. Real output captured from the released package in a Python REPL, scenes drawn in HTML and rendered frame by frame in headless Chromium, H.264 through ffmpeg, an optional original synthesized music bed, and optional edge-tts narration (en-US-GuyNeural, rate +5%). Also makes a narrated two-to-three-minute explainer of a research idea, timed from its script, with real photographs and an end card of sources (for example an educational video call). Use for a promo, demo, launch, README or explainer video of a project (宣传视频, 演示视频, 科普视频). Not for AI-generated footage, recordings of a person, or slide decks.
 ---
 
-# Demo Video
+# Promo Video
 
 A one-minute video that shows a library doing real work: a title, the README's overview figure revealed in steps, three or four terminal scenes that replay real REPL output and ring the lines that matter, a real screenshot of a viewer, and an end card with the install command. Scripts in this skill generate every frame and every sound, so changing a caption, a scene or the music means a re-render of a few minutes.
 
@@ -16,6 +16,7 @@ A one-minute video that shows a library doing real work: a title, the README's o
 ## When Not to Use
 
 - Footage of people, AI-generated video, or anything that needs a camera. This skill draws its scenes and can place licensed still photographs; it films nothing.
+- A promotional still image to post with an announcement: use `promo-poster`.
 - A slide deck or a single static figure: use a presentation workflow, `readme-polish`, `ci-mockup-figure`, or `figure-prompt-builder`.
 
 ## Rules

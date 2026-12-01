@@ -112,7 +112,8 @@ Codex is the `/vet` gatekeeper. On the Auto-terminal channel, `implement-review`
 | `agent-models` | Show, check, and change the model and effort each agent role runs on (interactive session, reviewer, worker, prun worker) through the one registry, `user/agent-models.json`. Also checks that a setting took effect by reading back what each CLI reports it ran on. |
 | `bibref-filler` | Add new external verified citations while keeping curated bibliography files stable, placing machine-added entries in a separate `working.bib`, and leaving visible unresolved notes instead of guessing. |
 | `bibref-verify` | Audit existing bibliography entries before submission, keeping `.bib` read-only while checking for fabricated citations, stale venue metadata, and ready-to-paste fix blocks in `REFERENCE-CHECK.md`. |
-| `demo-video` | Make a one-minute demo or promo video of a code project for X, LinkedIn or a README from code alone: real REPL output captured from the released package, HTML scenes rendered frame by frame in headless Chromium, an original synthesized music bed, and optional edge-tts narration. |
+| `promo-video` | Render a short project demo for X, LinkedIn or a README from real REPL output and HTML scenes, with optional music and narration. For a research explainer, the narration script sets the timing. |
+| `promo-poster` | Build a promotional poster image from approved copy, a generated visual and the project's own logo. The author picks a draft from a contact sheet before refinement and `render_check.py` verification. |
 | `editable-figure` | Analyze source material, design a concise paper, proposal, or README figure, and deliver native editable PowerPoint objects with publication or web exports. |
 | `programmatic-figure` | Draw benchmark comparisons, ablations, and efficiency curves from data with runnable code and the lab palette. |
 | `figure-prompt-builder` | Build copy-ready prompts for explanatory figures such as overviews, workflows, mechanisms, timelines, and conceptual illustrations, using a small bundled reference bank when helpful. |
@@ -155,11 +156,6 @@ skills/                            # Shared skills (bootstrapped to all projects
   ci-mockup-figure/
     SKILL.md                       # Skill definition
     agents/openai.yaml             # Codex wrapper
-  demo-video/
-    SKILL.md                       # Make a demo or promo video from real output, by script
-    agents/openai.yaml             # Codex wrapper
-    assets/                        # Scene engine template and the agentpile worked example
-    scripts/                       # capture_repl, render, music, narrate, mix
   editable-figure/
     SKILL.md                       # Analyze, design, and build editable figures
     agents/openai.yaml             # Codex wrapper
@@ -179,6 +175,18 @@ skills/                            # Shared skills (bootstrapped to all projects
     SKILL.md                       # Context-aware dispatcher for academic tasks
     agents/openai.yaml             # Codex wrapper
     references/routing-table.md    # Quick-reference routing table and lens selection
+  promo-poster/
+    SKILL.md                       # Make a promotional poster image from HTML, drafts first
+    agents/openai.yaml             # Codex wrapper
+    assets/                        # Briefs for the first drafts and the refinement
+    references/math-visuals.md     # Six mathematical objects, their constructions and checks
+    scripts/                       # site_probe, render_check, contact_sheet
+  promo-video/
+    SKILL.md                       # Make a demo or promo video from real output, by script
+    agents/openai.yaml             # Codex wrapper
+    assets/                        # Scene engine template and the agentpile worked example
+    references/explainer.md        # Rules for a narrated explainer
+    scripts/                       # capture_repl, render, music, narrate, plan_timing, mix
   prun/
     SKILL.md                       # Skill definition
     agents/openai.yaml             # Codex wrapper
@@ -241,11 +249,12 @@ docs/
   bibref-filler.md
   bibref-verify.md
   ci-mockup-figure.md
-  demo-video.md
   editable-figure.md
   figure-prompt-builder.md
   implement-review.md
   my-router.md
+  promo-poster.md
+  promo-video.md
   prun.md
   readme-polish.md
 .claude/settings.json              # Shared Claude project defaults (permissions, attribution, etc.)
