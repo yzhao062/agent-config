@@ -28,7 +28,7 @@
 
 ## 11 月 27 日复核结论与第一批清理
 
-上面几项待查已有结论。三组 Agy 评测的任务均已交付；原始文件在各自 brain scratch 之外没有相同副本，结果文本还保存在对应 brain 的 `.system_generated/logs/transcript_full.jsonl` 中。12 月 6 日，这三个对话的 brain 目录和数据库已整体复制到 `~/PycharmProjects/research-data/audit-commons/agy-tool-checks-2026-11-26/`，共 13,330 个文件，逐个按 SHA-256 与原件核对一致。当天原件仍在。保留步骤启用后，符合清理条件的原件可能被删除；今后查阅这三份结果请使用存档。NSF 的 `vet-wt` 是审查用的副本，目录已不在；对应提交 `46a8ba6a` 已在本地记录的远端 main 中，已消失的工作副本无法再逐字节比较。系统于 11 月 23 日 21:41 重启。核查时仍存在的临时条目都创建于重启之后。18 个审查目录可能在重启时被清理，未找到逐项删除记录。三个旧 Agy UUID 目前无法在 Agy 中恢复；Agy 1.5.14 及以前启动时只保留最近 500 个对话，可能解释了它们的缺失。
+上面几项待查已有结论。三组 Agy 评测的任务均已交付；原始文件在各自 brain scratch 之外没有相同副本，结果文本还保存在对应 brain 的 `.system_generated/logs/transcript_full.jsonl` 中。12 月 6 日，这三个对话的 brain 目录和数据库已整体复制到 `~/PycharmProjects/research-data/audit-commons/agy-tool-checks-2026-11-26/`，共 13,330 个文件，逐个按 SHA-256 与原件核对一致。当晚的首次 Agy 保留清理删除了这三个原件，今后查阅这三份结果请使用存档。NSF 的 `vet-wt` 是审查用的副本，目录已不在；对应提交 `46a8ba6a` 已在本地记录的远端 main 中，已消失的工作副本无法再逐字节比较。系统于 11 月 23 日 21:41 重启。核查时仍存在的临时条目都创建于重启之后。18 个审查目录可能在重启时被清理，未找到逐项删除记录。三个旧 Agy UUID 目前无法在 Agy 中恢复；Agy 1.5.14 及以前启动时只保留最近 500 个对话，可能解释了它们的缺失。
 
 第一批删除的是可以重新生成的持久缓存，共 8 项、998 个条目，manifest SHA-256 为 `4dd632134e98ab5e1605616cec5eec45e546070b7480b4cfc8f7e247c40f03c1`：
 
@@ -49,7 +49,7 @@
 
 脚本、manifest、执行日志和三轮复核在会话 scratchpad `/private/tmp/claude-501/-Users-yzhao062-PycharmProjects-agent-config/b2fe6cf1-851d-493f-99bf-1d804d5f5440/scratchpad/deadwood-batch1/`，临时目录可能随系统清理而消失；本节是保留下来的记录。
 
-第二批尚未执行。开头表中三组评测已经存档。用户更新自动任务提示词后，每周审计将保留最近修改的 1,500 个主对话及其子对话，并清理过期对话及其 brain 目录。其他待处理项需要先核验恢复路径并保存唯一副本，再决定是否删除：Codex worktree（用 `git worktree remove`）、figure1 JSON、github.io scratch 中的证据、agent-insurance 的 PDF、旧 Claude workflow 记录，以及 Grok 审查会话（用 `grok sessions delete`）。让存储保持稳态、不再依赖这类清理的机制见[存储稳态计划](followups/2026-11-27-storage-steady-state.md)。
+第二批尚未执行。开头表中三组评测已经存档。12 月 6 日首次运行 Agy 保留步骤，删除最后修改于 11 月 19 日至 27 日的 1,217 个主对话、9 个子对话及其 brain 目录，Agy 存储减少 9.16 GB。12 月 7 日，用户决定以后在自己启动的 Claude Code 交互会话中清理，作为每次审计的一个步骤。Codex 每周扫描等无人值守的运行跳过保留预览和清理，Agy 存储大小仍由增长监测统计。其他待处理项需要先核验恢复路径并保存唯一副本，再决定是否删除：Codex worktree（用 `git worktree remove`）、figure1 JSON、github.io scratch 中的证据、agent-insurance 的 PDF、旧 Claude workflow 记录，以及 Grok 审查会话（用 `grok sessions delete`）。让存储保持稳态、不再依赖这类清理的机制见[存储稳态计划](followups/2026-11-27-storage-steady-state.md)。
 
 ## 有意保留的备份
 

@@ -1,6 +1,6 @@
 ---
 name: mac-storage-audit
-description: Audit this personal Mac's disk usage, growth since an earlier scan, and scattered research artifacts whose recovery is uncertain. Read-only by default. Use for shrinking free space, storage classification, or project outputs outside PycharmProjects.
+description: Audit this personal Mac's disk usage, growth since an earlier scan, and scattered research artifacts whose recovery is uncertain. Read-only apart from the growth capture and, in interactive Claude Code audits the user starts, Agy retention. Use for shrinking free space, storage classification, or project outputs outside PycharmProjects.
 ---
 
 # Mac Storage Audit
@@ -11,7 +11,7 @@ Invoke this skill at `reference-skills/mac-storage-audit/SKILL.md` inside agent-
 
 ## Permissions and priorities
 
-Inspect existing files without modifying, moving, deleting, installing, or changing settings. Read-only analysis is permitted when the user says not to modify files. Create only small new analysis artifacts in a fresh system temporary directory when needed. Saving a report in the repo, updating a baseline, cleaning caches, or creating a scheduled scan each needs user authorization. Two writes can be standing, each only when the weekly automation prompt allows it ([storage steady-state plan](../../docs/followups/2026-11-27-storage-steady-state.md)). `scripts/growth_watch.py --save` publishes a dated capture to `~/.local/state/mac-storage-audit/` and keeps the newest eight. `scripts/agy_retention.py --keep-recent 1500 --apply` deletes Agy conversations beyond the newest 1,500, with their brain folders, as described under Agy retention. Do not bootstrap inspected projects. Never print credentials, session message contents, or complete environment variables.
+Inspect existing files without modifying, moving, deleting, installing, or changing settings. Read-only analysis is permitted when the user says not to modify files. Create only small new analysis artifacts in a fresh system temporary directory when needed. Saving a report in the repo, updating a baseline, cleaning caches, or creating a scheduled scan each needs user authorization. The weekly automation has one standing write, made only when its prompt allows it ([storage steady-state plan](../../docs/followups/2026-11-27-storage-steady-state.md)): `scripts/growth_watch.py --save` publishes a dated capture to `~/.local/state/mac-storage-audit/` and keeps the newest eight. In an interactive Claude Code session the user started, each audit also runs `scripts/agy_retention.py --keep-recent 1500 --apply` unless the user asks for a read-only scan. It keeps the 1,500 most recently modified main conversations and their subagents and deletes older ones with their brain folders, as described under Agy retention. Do not bootstrap inspected projects. Never print credentials, session message contents, or complete environment variables.
 
 The highest-risk finding is a potentially unique artifact with no verified recovery source. Size and age alone do not establish that a path is disposable. Keep these classes separate:
 
@@ -75,11 +75,11 @@ Prioritize scattered hand-edited or irreplaceable research artifacts over redown
 
 ## Agy retention
 
-Since Agy 1.5.15 (first run here on 2026-11-22) the CLI keeps every conversation; in the eight days measured before 2026-12-06, dispatched runs, mostly prun workers and `/vet` reviewers, added about 170 a day. The user chose to keep the 1,500 most recently modified main conversations, with their subagents, and approved the step as part of the weekly run, so no further review of each week's deletion set is needed. Run it after the artifact trace, resolving the script relative to this skill as for the watcher, and pass each brain id in which the trace found a potentially unique result as `--protect`:
+Since Agy 1.5.15 (first run here on 2026-11-22) the CLI keeps every conversation; in the eight days measured before 2026-12-06, dispatched runs, mostly prun workers and `/vet` reviewers, added about 170 a day. The user chose to keep the 1,500 most recently modified main conversations, with their subagents, and approved the mechanism, so a run needs no further review of its deletion set. Since 2026-12-07, each audit in an interactive Claude Code session the user started runs it unless the user asks for a read-only scan. Unattended runs, including Codex's weekly scan, skip this section, preview included; the weekly growth watch still measures the shared Agy store. Run the step after the artifact trace, with the script resolved relative to this skill as for the watcher. Pass each brain id in which the trace found a potentially unique result as `--protect`:
 
 ```bash
 python -B scripts/agy_retention.py --keep-recent 1500                       # preview, lists matched_ids
-python -B scripts/agy_retention.py --keep-recent 1500 --apply --protect ID  # only when the weekly prompt authorizes it
+python -B scripts/agy_retention.py --keep-recent 1500 --apply --protect ID  # interactive Claude Code audit only
 ```
 
 `--apply` needs Python 3.11 or newer. Every run previews Agy's keep-recent selection and fails when the parsed rows disagree with Agy's summary counts. A protected id in the preview skips the whole cleanup. Otherwise the script checks each main conversation and its listed subagents as a group. It skips the group if a database is missing, was modified at or after the preview start, or has a SQLite `-wal` or `-shm` file beside it. The remaining main ids go to Agy for deletion. Agy deletes each conversation's database but leaves its `brain/<id>` folder; in a probe on Agy 1.5.25, neither a later `agy conversations list` nor a new run removed it. After a successful clean, the script removes the brain folder of each submitted group member whose database is gone. A failed clean or any other disappearance keeps every affected brain, and a linked store, brain root, or brain folder is refused. Name any skipped protected brain in the report.
@@ -98,4 +98,4 @@ Lead with used/available space and the measured change since the baseline. Show 
 
 Identify a short priority list of recovery risks and what would resolve each uncertainty, such as checking the exact backup, locating the original remote revision, or archiving unique results. Do not equate a cleanup candidate with permission to delete it. Include scan timestamp, scope, measurement method, and significant gaps.
 
-Return findings in chat unless a saved report is requested. If authorized, update the Mac storage record with a new dated measurement while preserving the earlier baseline and link it from Mac setup. A reusable JSON capture may accompany an authorized report. Never overwrite a prior capture silently. Apart from an authorized Agy retention step, do not commit, push, schedule, migrate, or clean as part of the scan.
+Return findings in chat unless a saved report is requested. If authorized, update the Mac storage record with a new dated measurement while preserving the earlier baseline and link it from Mac setup. A reusable JSON capture may accompany an authorized report. Never overwrite a prior capture silently. Apart from the Agy retention step in an interactive Claude Code audit, do not commit, push, schedule, migrate, or clean as part of the scan.
