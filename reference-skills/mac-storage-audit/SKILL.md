@@ -11,7 +11,7 @@ Invoke this skill at `reference-skills/mac-storage-audit/SKILL.md` inside agent-
 
 ## Permissions and priorities
 
-Inspect existing files without modifying, moving, deleting, installing, or changing settings. Read-only analysis is permitted when the user says not to modify files. Create only small new analysis artifacts in a fresh system temporary directory when needed. Saving a report in the repo, updating a baseline, cleaning caches, or creating a scheduled scan each needs user authorization. One write can be standing: when the weekly automation prompt allows it, `scripts/growth_watch.py --save` publishes a dated capture to `~/.local/state/mac-storage-audit/` and keeps the newest eight ([storage steady-state plan](../../docs/followups/2026-11-27-storage-steady-state.md)). Do not bootstrap inspected projects. Never print credentials, session message contents, or complete environment variables.
+Inspect existing files without modifying, moving, deleting, installing, or changing settings. Read-only analysis is permitted when the user says not to modify files. Create only small new analysis artifacts in a fresh system temporary directory when needed. Saving a report in the repo, updating a baseline, cleaning caches, or creating a scheduled scan each needs user authorization. Two writes can be standing, each only when the weekly automation prompt allows it ([storage steady-state plan](../../docs/followups/2026-11-27-storage-steady-state.md)). `scripts/growth_watch.py --save` publishes a dated capture to `~/.local/state/mac-storage-audit/` and keeps the newest eight. `scripts/agy_retention.py --keep-recent 1500 --apply` deletes Agy conversations beyond the newest 1,500, with their brain folders, as described under Agy retention. Do not bootstrap inspected projects. Never print credentials, session message contents, or complete environment variables.
 
 The highest-risk finding is a potentially unique artifact with no verified recovery source. Size and age alone do not establish that a path is disposable. Keep these classes separate:
 
@@ -73,6 +73,19 @@ Use modification, metadata-change, and creation timestamps together when investi
 
 Prioritize scattered hand-edited or irreplaceable research artifacts over redownloadable package caches. Inspect manifests for exceptions inside cache containers, such as locally generated probe data. The personal storage convention is project output in the project, disposable work in system temporary space, and long-term non-Git research archives in `~/PycharmProjects/research-data/`. That convention is not a backup and is not an enforced sandbox.
 
+## Agy retention
+
+Since Agy 1.5.15 (first run here on 2026-11-22) the CLI keeps every conversation; in the eight days measured before 2026-12-06, dispatched runs, mostly prun workers and `/vet` reviewers, added about 170 a day. The user chose to keep the 1,500 most recently modified main conversations, with their subagents, and approved the step as part of the weekly run, so no further review of each week's deletion set is needed. Run it after the artifact trace, resolving the script relative to this skill as for the watcher, and pass each brain id in which the trace found a potentially unique result as `--protect`:
+
+```bash
+python -B scripts/agy_retention.py --keep-recent 1500                       # preview, lists matched_ids
+python -B scripts/agy_retention.py --keep-recent 1500 --apply --protect ID  # only when the weekly prompt authorizes it
+```
+
+`--apply` needs Python 3.11 or newer. Every run previews Agy's keep-recent selection and fails when the parsed rows disagree with Agy's summary counts. A protected id in the preview skips the whole cleanup. Otherwise the script checks each main conversation and its listed subagents as a group. It skips the group if a database is missing, was modified at or after the preview start, or has a SQLite `-wal` or `-shm` file beside it. The remaining main ids go to Agy for deletion. Agy deletes each conversation's database but leaves its `brain/<id>` folder; in a probe on Agy 1.5.25, neither a later `agy conversations list` nor a new run removed it. After a successful clean, the script removes the brain folder of each submitted group member whose database is gone. A failed clean or any other disappearance keeps every affected brain, and a linked store, brain root, or brain folder is refused. Name any skipped protected brain in the report.
+
+The checks and the deletion run separately, and Agy offers no lock. Agy can therefore still delete a conversation resumed after its last check, or a subagent attached to a selected parent after the preview. If the same database is restored after the script's final absence check, the script can still remove its brain. Report the counts and `brain_gb_freed`; the size in Agy's own summary line is logical bytes in GiB. Treat a nonzero exit as a finding and do not retry it.
+
 ## Optional independent analysis
 
 Use local `prun` and `/vet` only when the user requests or authorizes them. Do not silently add workers to an ordinary scan. Read their current local skills before dispatch. Partition by disjoint roots to avoid repeated full scans and duplicated totals. Give workers the read-only boundary, the baseline, units, and recovery-risk question. Run workers from temporary scratch, with prompts, evidence, results, and ledger under `agent-io`.
@@ -85,4 +98,4 @@ Lead with used/available space and the measured change since the baseline. Show 
 
 Identify a short priority list of recovery risks and what would resolve each uncertainty, such as checking the exact backup, locating the original remote revision, or archiving unique results. Do not equate a cleanup candidate with permission to delete it. Include scan timestamp, scope, measurement method, and significant gaps.
 
-Return findings in chat unless a saved report is requested. If authorized, update the Mac storage record with a new dated measurement while preserving the earlier baseline and link it from Mac setup. A reusable JSON capture may accompany an authorized report. Never overwrite a prior capture silently. Do not commit, push, schedule, migrate, or clean as part of the scan.
+Return findings in chat unless a saved report is requested. If authorized, update the Mac storage record with a new dated measurement while preserving the earlier baseline and link it from Mac setup. A reusable JSON capture may accompany an authorized report. Never overwrite a prior capture silently. Apart from an authorized Agy retention step, do not commit, push, schedule, migrate, or clean as part of the scan.
