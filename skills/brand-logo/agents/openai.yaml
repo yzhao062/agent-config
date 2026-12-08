@@ -1,3 +1,4 @@
 interface:
   display_name: "Brand Logo"
   short_description: "Design coordinated repo logos and editable SVG assets"
+  default_prompt: "Use $brand-logo to audit repository logos and design editable SVG assets."
