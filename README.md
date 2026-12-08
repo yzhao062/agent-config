@@ -109,6 +109,7 @@ Codex is the `/vet` gatekeeper. On the Auto-terminal channel, `implement-review`
 
 | Skill | Description |
 |-------|-------------|
+| `brand-logo` | Audit missing repository logos, design coordinated concept boards, extend the approved B family, and deliver editable SVG assets with repository and CI checks. |
 | `agent-models` | Show, check, and change the model and effort each agent role runs on (interactive session, reviewer, worker, prun worker) through the one registry, `user/agent-models.json`. Also checks that a setting took effect by reading back what each CLI reports it ran on. |
 | `bibref-filler` | Add new external verified citations while keeping curated bibliography files stable, placing machine-added entries in a separate `working.bib`, and leaving visible unresolved notes instead of guessing. |
 | `bibref-verify` | Audit existing bibliography entries before submission, keeping `.bib` read-only while checking for fabricated citations, stale venue metadata, and ready-to-paste fix blocks in `REFERENCE-CHECK.md`. |

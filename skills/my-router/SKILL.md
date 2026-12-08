@@ -37,6 +37,7 @@ The user's prompt often contains the clearest signal. Match keywords to skills:
 
 | Keywords in prompt | Skill | Source |
 |---|---|---|
+| "repo logo", "brand logo", "logo family", "missing logos", "品牌 logo", "缺 logo", "成套 logo" | `brand-logo` | `skills/` (shared) |
 | "polish README", "modernize README", "README audit", "README rewrite", "README badges", "README hero", "GitHub README patterns" | Use `polish` when installed to draft or revise README prose. Use `readme-polish` for layout, structure, badges, and the hero. Apply both when the request covers both. | `.claude/skills/polish/` (`acad-skills` pack), `skills/readme-polish/` (shared) |
 | "draft the abstract", "write the section", "rewrite this paragraph", "revise the text", "polish", "write an email reply", "写摘要", "写这一节", "改写", "润色" (drafting or revising prose a person will read, never code) | `polish` when installed, the one entry for writing; without it, `author-voice` for a paper or proposal section | `.claude/skills/polish/` (`acad-skills` pack) |
 | "cite", "citation", "bibliography", "bib", "references" | `bibref-filler` (or local variant like `nsf-bibref-filler` if available) | `skills/` (shared), check local first |
