@@ -51,6 +51,8 @@ track what changed between runs.
 - Contract change: the categorized findings are no longer put to the user for confirmation each round. The coordinator applies Will fix and Still open items, records each Decline as Deferred with its reason, and asks only about Needs discussion, Disagree, and Reopened items.
 
 ### Fixed
+
+- Restored the Grok quota display on Grok CLI 2.0.15. The probe reads account usage and falls back to billing when an older CLI reports an unknown method.
 - `dispatch-gemini.py` waits out the dispatch second before it writes the review candidate. Before, it wrote first and waited after, and a rename keeps the write's mtime, so a review that arrived within that second failed the freshness check in Check 2 and `await-review.py` (anywhere-agents#59). The recovery test no longer needs a delay.
 - The staged-drift guard in `dispatch-gemini.py` and `dispatch-grok.py` runs its three git queries at the repository root. From a subdirectory, `git ls-files` printed paths relative to it and searched only below it, so they never met the root-relative staged paths and the guard passed drift silently (anywhere-agents#71).
 - The `prun` docs run every shell script through `bash`: seven commands in `SKILL.md`, `references/codex-executor.md`, and `references/state-recovery.md`, and the usage text that `gather.sh`, `monitor.sh`, and `dispatch-task.sh` print. A consumer receives the scripts without the execute bit, so the bare form exited 126 (anywhere-agents#47).
