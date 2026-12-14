@@ -273,6 +273,8 @@ Zoom 的取景问题增加了一条可核对线索：Logi Options+ 内保存的 
 
 不使用触控板时，拨动左侧拇指滚轮切换 Desktop。要把窗口移到相邻 Desktop，按住标题栏拖到屏幕左侧或右侧边缘，等桌面切换后松开；要移到指定 Desktop，按 `Control + ↑` 打开 Mission Control，再把窗口拖到屏幕顶部的目标 Desktop。
 
+2026-11-30，LastPass 停在密码输入界面时，Finder 中的实体键盘 `⌘W` 可以关窗，按鼠标 Top button 却只让微信输入法显示 `w`。离开 LastPass 密码界面后，用户确认原来的鼠标 `⌘W` 恢复正常。这个现象符合应用触发 Secure Input 后影响 Logi Options+ 快捷键的表现。当时 Options+ 最后显示的占用方是 `unknown`。下次遇到相同症状，先退出 LastPass 或其他应用的密码输入界面，再回到 Finder 测试原按键。
+
 ## 窗口分屏
 
 使用 Rectangle 1.100（106）的默认快捷键。日常只需要左右半屏，以及左、中、右三列；不额外定制四分屏。`⌃` 是 Control，`⌥` 是 Option，`⇧` 是 Shift，三个键不同。
