@@ -32,7 +32,7 @@ A strong prompt for a research or technical figure should:
 
 ## Recommended Prompt Layers
 
-Write prompts in this order:
+For exploration, choose only the cues that help this direction and combine them freely in a short prompt. For detailed handoffs after selection, use this order:
 
 1. `figure type`
 2. `core message`

@@ -78,7 +78,7 @@ Read the smallest set of files needed to understand the figure's job:
 
 - the target source file for the section, slide, or page the figure supports
 - neighboring text only when needed to understand scope or terminology
-- existing figures only if the user wants a refresh rather than a fresh figure
+- related figures for shared visual meanings and what the new figure adds
 - one to three references from `references/reference-bank.md` when the user
   wants grounding in an existing visual language
 - use `../../figure-references/index.md` only as an extra local archive when it
@@ -86,7 +86,7 @@ Read the smallest set of files needed to understand the figure's job:
 
 Do not read the whole repo just to draft one figure.
 
-For paper and proposal explanatory figures, especially overviews and Figure 1, resolve `editable-figure` through the normal skill lookup. Read its `references/gallery/index.md` and the relevant feedback and images. Follow its durable update procedure for new preferences, including project feedback outside bootstrap-managed copies. Record the reference-to-design mapping in the figure brief: selected IDs, confirmed qualities to imitate, their concrete treatment, and boundaries. Carry it into every downstream prompt with reference images when supported. These design references do not change the requested output format or require a PowerPoint build. Confirmed preferences override reusable defaults throughout this workflow for the affected dimension. This includes text density, cartoon treatment, and photorealism guidance in `references/prompt-design.md` and `references/external-handoff.md`. Reserve editable label regions when the image model cannot render the required technical text reliably.
+For paper and proposal explanatory figures, especially overviews and Figure 1, resolve `editable-figure` through the normal skill lookup. Read its `references/gallery/index.md` and the relevant feedback and images. For a new design or substantial redesign, follow its `references/reference-search.md` paper search before writing prompts. Translate a relevant published figure's explanatory technique into the candidate it suits. Follow its durable update procedure for new preferences, including project feedback outside bootstrap-managed copies. Record the reference-to-design mapping in the figure brief: selected IDs, confirmed qualities to imitate, their concrete treatment, and boundaries. Carry it into every downstream prompt with reference images when supported. These design references do not change the requested output format or require a PowerPoint build. Confirmed preferences override reusable defaults throughout this workflow for the affected dimension. This includes text density, cartoon treatment, and photorealism guidance in `references/prompt-design.md` and `references/external-handoff.md`. Reserve editable label regions when the image model cannot render the required technical text reliably.
 
 ### 2. Decide Whether The Figure Is Worth Making
 
@@ -190,8 +190,10 @@ figure brief into the model. Produce:
 Each prompt should be self-contained and visually directive, but not overloaded
 with internal reasoning, review rubrics, or repo-specific workflow notes.
 
-Use the cross-model guidance in `references/prompt-design.md`. The prompt
-should usually contain these layers in this order:
+Use the cross-model guidance in `references/prompt-design.md`. For first-round
+exploration, combine only the relevant cues in a short prompt per direction.
+Leave composition open unless the author specifies it. For a selected
+composition or detailed handoff, use these layers in order:
 
 - figure type and core message
 - reviewer takeaway

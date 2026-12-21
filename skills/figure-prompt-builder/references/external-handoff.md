@@ -26,7 +26,7 @@ entire local figure workflow.
 
 For first-round alternatives, deliver one independently usable prompt per candidate. Follow editable-figure's candidate-specific gallery mapping and visual comparison. State the shared takeaway and choose the evidence needed for this direction. Background facts can stay in the source note. Give the artwork a specific relationship to explain and use text for the terms, conditions, and results a reader needs to interpret it. Give each prompt room to interpret the subject from its own viewpoint. When feedback concerns reading load, preserve the chosen viewpoint and change the affected passage or panel. For example, replace repetitive rows with a visual comparison while retaining the measured finding, or reduce a distracting illustration while preserving the action it explains. Share the science and requested constraints; leave each candidate's geometry open. Use a fixed layout for a selected composition or when the author supplies it.
 
-Structure each prompt in this order:
+For exploration, condense the relevant items below into a short, stand-alone prompt. Omit unused fields and combine repeated instructions. Keep source comparisons, candidate fusion, and manuscript checks in the working notes. For detailed handoffs after selection, follow the order below and use the detailed prompt template.
 
 1. figure type and scientific context
 2. core message
@@ -73,7 +73,7 @@ It is acceptable to use a soft prestige anchor such as
 of polish, but translate that into general figure qualities rather than domain-
 specific biological styling.
 
-## Minimal Universal Prompt Template
+## Detailed Prompt Template
 
 ```text
 Create a publication-quality scientific figure.
