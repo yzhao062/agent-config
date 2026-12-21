@@ -109,10 +109,11 @@ Git 的全局忽略项已保存为 [git-global-ignore.txt](mac-restore-assets/gi
 
 ac 指 agent-config，aa 指 anywhere-agents。共享规则与个人本机设置可能有意不同，恢复时先看当时版本的 `AGENTS.md` 与本机覆盖，不自动用旧模型名覆盖新设置。
 
-| 项目 | 配置位置 | 2026-10-01 本机值 |
+| 项目 | 配置位置 | 本机值（2026-10-01 快照，后续变更另注日期） |
 | --- | --- | --- |
 | Codex CLI 默认模型 | `~/.codex/config.toml` | `model = "gpt-6-astra"`，`model_reasoning_effort = "high"` |
-| Codex 其他设置 | 同上 | `service_tier = "default"`、`approval_policy = "on-request"`、`project_doc_max_bytes = 262144`、`[features] fast_mode = false` |
+| Codex 其他设置 | 同上 | `service_tier = "default"`、`project_doc_max_bytes = 262144`、`[features] fast_mode = false` |
+| Codex CLI 全局权限 | `~/.codex/config.toml` 顶层 | `approval_policy = "never"`、`sandbox_mode = "danger-full-access"`。本机新会话默认 Full access，命令可以直接访问文件和网络。2026-12-20 已核对配置并用 `codex features list` 确认配置可解析。已有会话可能保留原权限。恢复自动审核时改用 `on-request`、`workspace-write` 和 `approvals_reviewer = "auto_review"`。当前会话用 `/permissions` 切换。 |
 | Claude Code effort | `~/.claude/settings.json` | `effortLevel = "xhigh"`，`env.CLAUDE_CODE_EFFORT_LEVEL = "xhigh"`；此文件没有显式 `model` |
 | Claude 状态栏 | 同上 `statusLine` | command 为 `"$HOME/.claude/hooks/_python" "$HOME/.claude/statusline.py"`，恢复 bootstrap 提供的 hook 和状态栏脚本 |
 | Agy 模型 | `~/.gemini/antigravity-cli/settings.json` | `Gemini 3.8 Flash (High)`；同文件还有 trustedWorkspaces |
@@ -173,7 +174,9 @@ VibeSignal 的 widget 由下文 LaunchAgent 启动，状态目录为 `~/.vibesig
 
 更新任务设置为 `RunAtLoad = true`，每天本机时间 04:15 运行。登录后加载任务也会运行，因此恢复过程不依赖电脑恰好在 04:15 开机。电脑关闭或睡眠时不能依靠脚本持续运行；恢复后应以日志确认是否补跑。脚本有防重入锁和轮换日志，没有失败后立即重试的循环。
 
-脚本依次更新 Codex、Claude Code、Agy、AWS CLI、Google Cloud CLI、anywhere-agents、VibeSignal、Twine、Azure CLI 和 gh。gh 下载后核对 release 提供的 SHA-256。日志为 `~/.local/share/cli-auto-update/update.log`，启动器输出为同目录的 `launcher.out.log` 和 `launcher.err.log`。2026-10-01 04:15 的运行记录以 `Update run completed` 结束。这是一次成功记录，不保证以后更新不会失败。桌面应用、macOS、LaTeX 和 Rectangle 不由此脚本统一更新。
+脚本依次更新 Codex、Claude Code、Agy、Grok CLI、AWS CLI、Google Cloud CLI、anywhere-agents、VibeSignal、Twine、Azure CLI 和 gh。gh 下载后核对 release 提供的 SHA-256。日志为 `~/.local/share/cli-auto-update/update.log`，启动器输出为同目录的 `launcher.out.log` 和 `launcher.err.log`。2026-10-01 04:15 的运行记录以 `Update run completed` 结束。这是一次成功记录，不保证以后更新不会失败。桌面应用、macOS、LaTeX 和 Rectangle 不由此脚本统一更新。
+
+2026-12-18 将 `~/.local/bin/grok update` 加入更新任务。恢复时在 `~/.grok/config.toml` 的 `[cli]` 下设置 `channel = "stable"` 和 `auto_update = true`，让普通启动也检查更新。`/vet` 和 `/prun` 调用时跳过本次检查。用系统 Python 单独执行脚本中的 Grok 步骤成功，`grok update --check --json` 报告当前版本和稳定版均为 1.0.112，自动更新已开启。
 
 VibeSignal 的参数为 `~/.local/pipx/venvs/vibesignal/bin/vibesignal widget`，`RunAtLoad = true`、`KeepAlive = false`；退出后不会由这个配置反复重启。日志为 `/tmp/io.github.yzhao062.vibesignal.log` 和 `.err`，临时目录日志不作为长期恢复资料。
 

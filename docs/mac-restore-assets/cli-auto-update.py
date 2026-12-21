@@ -129,6 +129,7 @@ def main():
             update_codex(),
             run("Claude Code", [str(BIN / "claude"), "update"]),
             run("Agy", [str(BIN / "agy"), "update"]),
+            run("Grok CLI", [str(BIN / "grok"), "update"]),
             run("AWS CLI", [str(BIN / "aws"), "update"]),
             run("Google Cloud CLI", [str(BIN / "gcloud"), "components", "update", "--quiet"]),
             run("anywhere-agents", [str(HOME / "miniforge3/bin/pipx"), "upgrade", "anywhere-agents"]),

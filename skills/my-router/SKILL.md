@@ -88,7 +88,7 @@ Some projects declare their type in `AGENTS.local.md` or directory naming:
 2. **If a prompt keyword matches** → invoke that skill (after applying rule 1).
 3. **If file context matches but prompt is vague** (e.g., "help me with this") → state the detected context and proposed skill, ask the user to confirm before proceeding.
 4. **If multiple skills could apply** (e.g., "review this proposal" matches both `implement-review` and local proposal skills) → use `implement-review` as the outer loop and ask the user which agency lens to apply (NSF, NIH, etc.). Load any local proposal skills as supplementary criteria.
-5. **If nothing matches** → fall through to superpowers or general Claude behavior. Do not force a skill where none fits.
+5. **If nothing matches** → fall through to superpowers or the active agent's normal workflow. Do not force a skill where none fits.
 
 ## Skill Lookup Order
 
@@ -97,7 +97,9 @@ In consuming project repos, skills can be project-local, pack-deployed, or boots
 1. `skills/<name>/SKILL.md`: project-local (highest priority). Projects may have their own custom skills here that are not in the shared config. The router should scan `skills/` for any available SKILL.md files, not just the ones listed in the routing table below.
 2. `.claude/skills/<name>/SKILL.md`: pack-deployed by bootstrap from the configured packs (`anywhere-agents pack add` adds one). The `.claude/` prefix is a historical Claude Code convention; the SKILL.md contents are agent-agnostic.
 3. `.agent-config/repo/skills/<name>/SKILL.md`: bootstrapped from shared config.
-4. **Installed plugins**: Claude Code plugins (e.g., `frontend-design`, `superpowers`, `pyright-lsp`) provide their own skills and capabilities. Check `/skills` output for plugin-provided skills alongside the three locations above. Plugin skills may overlap with custom skills; prefer the more specific one (e.g., a project-local `nsf-proposal-composer` over a generic plugin writing skill).
+4. **Installed plugins**: check the active session's skill list. Prefer the project-local copy when names overlap.
+
+Codex discovers repository skills through links in `.agents/skills/`. Invoke them as `$<skill-name>`, for example `$implement-review` for `/vet`.
 
 If a project-local skill matches the task better than a pack-deployed or bootstrapped skill, prefer the project-local one. The router itself follows this same lookup order: in the `agent-config` repo it lives at `skills/my-router/`; in other projects it lives at `.claude/skills/my-router/` or `.agent-config/repo/skills/my-router/`.
 
@@ -120,7 +122,7 @@ When review is needed after domain skill execution:
 1. Domain skill runs (e.g., proposal writing, citation filling)
 2. Changes are staged
 3. Router dispatches to `implement-review` with the appropriate lens (paper, proposal, or code)
-4. Codex reviews using the lens-specific criteria
+4. The selected reviewers apply the lens. Follow `implement-review` for coordinator exclusions and reviewer defaults.
 
 ## Examples
 

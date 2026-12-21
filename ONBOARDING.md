@@ -22,11 +22,11 @@ git clone https://github.com/yzhao062/agent-pack.git       ~/PycharmProjects/age
 ```
 
 ```bash
-# 3. Open a PyCharm terminal in agent-config and launch Claude Code:
-claude
+# 3. Open a PyCharm terminal in agent-config and launch Claude Code or Codex:
+claude   # or: codex
 ```
 
-First prompt after `claude` starts:
+First prompt after the session starts:
 
 > Read `anywhere-agents.md`, `../anywhere-agents/RELEASING.md`, and `../anywhere-agents/CHANGELOG.md`. Summarize the two-repo split, the current version, and the release flow.
 
@@ -68,7 +68,7 @@ What this means in practice:
 | Bootstrap misbehaving on a consumer project / stuck on old version | `docs/migrations.md` § "Bootstrap-cache seed refresh" |
 | Complex task (hook redesign, paper outline, proposal structure) | `skills/implement-review/SKILL.md` "When to plan-review first" |
 | Banner gate or writing-style gate blocking something unexpected | `AGENTS.md` "Mechanical Enforcement" section; escape via `AGENT_CONFIG_GATES=off` |
-| Consumer project not picking up upstream | Open Claude Code there once — bootstrap self-updates automatically. Or force refresh via the seed-refresh block in `docs/migrations.md`. |
+| Consumer project not picking up upstream | Start a Claude Code or Codex session there so bootstrap refreshes (Claude Code runs it via SessionStart; Codex runs the bootstrap block in `AGENTS.md`). Or force refresh via the seed-refresh block in `docs/migrations.md`. |
 | Switching an existing ac-bootstrapped consumer project to aa | `docs/migrations.md` § "Consumer project: ac → aa upstream switch" — Path 1 change-upstream, Path 2 nuke-and-reinstall, verification, rollback |
 | Adding a new skill | `skills/implement-review/SKILL.md` shows the skill structure; `skills/my-router/` for routing integration |
 | Authoring a new pack (rule pack or skill pack) | `../anywhere-agents/docs/rule-pack-composition.md` § "Rule-pack anatomy"; `../agent-pack/` as the reference example, fork as a starting point |
@@ -95,7 +95,7 @@ Full runbook is `../anywhere-agents/RELEASING.md`. Outline, in order (each step 
        python3 -B -m unittest discover -s ~/agent-config/tests -p "test_*.py" 2>&1 | tail -5
      '
      ```
-   - **Local end-to-end install tests (Claude-Code-driven).** For releases that touch `bootstrap.sh` / `bootstrap.ps1`, the pack composer (`scripts/compose_packs.py`, or its legacy alias `scripts/compose_rule_packs.py`), or the manifest (`bootstrap/packs.yaml`): ask Claude Code in the active session to drive consumer-install smoke tests end-to-end on **BOTH target platforms** (Windows this machine AND Spark Ubuntu), not only the pytest discover above. The agent has local execution on the maintainer's Windows host and SSH access to Spark, so it can create scratch consumer dirs, fetch the bootstrap from `raw.githubusercontent.com`, run it via Git Bash + PowerShell on Windows and bash on Spark, then verify the composed `AGENTS.md` contains `rule-pack:agent-style:begin` under default-on and matches upstream byte-for-byte under `rule_packs: []` opt-out. This catches shim / Git-Bash-path / PowerShell-execution-policy / pip-install-user-path issues the in-repo pytest suite does not exercise. Ask for it by name: "run the consumer-install end-to-end on Windows bash + PowerShell + Spark Ubuntu against the v<X.Y.Z> candidate".
+   - **Local end-to-end install tests (active-session-driven).** For releases that touch `bootstrap.sh` / `bootstrap.ps1`, the pack composer (`scripts/compose_packs.py`, or its legacy alias `scripts/compose_rule_packs.py`), or the manifest (`bootstrap/packs.yaml`): ask the active session (Claude Code or Codex) to drive consumer-install smoke tests end-to-end on **BOTH target platforms** (Windows this machine AND Spark Ubuntu), not only the pytest discover above. The agent has local execution on the maintainer's Windows host and SSH access to Spark, so it can create scratch consumer dirs, fetch the bootstrap from `raw.githubusercontent.com`, run it via Git Bash + PowerShell on Windows and bash on Spark, then verify the composed `AGENTS.md` contains `rule-pack:agent-style:begin` under default-on and matches upstream byte-for-byte under `rule_packs: []` opt-out. This catches shim / Git-Bash-path / PowerShell-execution-policy / pip-install-user-path issues the in-repo pytest suite does not exercise. Ask for it by name: "run the consumer-install end-to-end on Windows bash + PowerShell + Spark Ubuntu against the v<X.Y.Z> candidate".
    - **Multi-agent smoke step.** For matrix verification across hosts, set `AGENT_CONFIG_HOST` to switch the composer between Claude Code and Codex selection rows:
 
      ```bash
@@ -142,7 +142,7 @@ Replace `owner/private-test` with one of your own private repos; the test is sha
 
 ### `agent-config` (private, this repo)
 
-- `AGENTS.md` — canonical maintainer rules; auto-loaded as `CLAUDE.md` by Claude Code on every session start
+- `AGENTS.md` holds the shared rules. Codex reads it directly. The generator builds `CLAUDE.md` and `agents/codex.md`.
 - `anywhere-agents.md` — two-repo relationship, "what gets copied" table, release workflow with sanitization rules
 - `docs/migrations.md` — two operational sections: bootstrap-cache seed refresh (machine-level) and consumer project ac → aa upstream switch (project-level)
 - `scripts/guard.py` + `scripts/session_bootstrap.py` — shared-core hooks; byte-identical with `anywhere-agents` copies
@@ -190,7 +190,7 @@ Replace `owner/private-test` with one of your own private repos; the test is sha
 
 ## When in doubt
 
-Ask Claude Code in natural language: "I am starting work on X. What should I know?" It will cite the right docs, and propose plan-first if the task meets the signals in `skills/implement-review/SKILL.md`.
+Ask the active agent (Claude Code or Codex) in natural language: "I am starting work on X. What should I know?" It will cite the right docs, and propose plan-first if the task meets the signals in `skills/implement-review/SKILL.md`.
 
 ## When to update this file
 
