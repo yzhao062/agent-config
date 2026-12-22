@@ -6,6 +6,10 @@ track what changed between runs.
 
 ## Unreleased
 
+### Changed
+
+- The active coordinator writes on explicit and automatic `polish` passes. Routine text takes a short path. A substantial draft can get one reading for clarity from the other primary agent before the coordinator checks the final text. This resolves the profile and `polish` authorship conflict in the writing harness map.
+
 ### Added
 
 - `/prun claude` runs headless Claude Code with the Workflow defaults for model and effort. Combine any named executors, for example `/prun agy claude`. The coordinator assigns work by task fit and can request multiple independent attempts. Batches using both Agy and Claude pass `--no-balance` to Agy to keep the two model families distinct. Bare `/prun` retains Agy's quota balancing.
