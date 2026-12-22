@@ -122,7 +122,7 @@ Claude Code and Codex can each lead a task. In Codex, use `$prun` for parallel w
 | `ci-mockup-figure` | Build interactive HTML mockups of systems, methodological flowcharts, dashboards, and timelines, then capture as space-efficient figures for papers and proposals. |
 | `my-router` | Context-aware dispatcher that detects work type (papers, proposals, code, figures, citations, admin) and routes to the right domain skill. Works as the inner decision loop within superpowers' execution phase. |
 | `readme-polish` | Audit and rewrite a GitHub README using modern 2025-2026 patterns — centered header, badges, hero image, GitHub alert callouts, emoji feature bullets, collapsibles, Mermaid diagrams, tables over dense prose. Produces a README that survives a 10-second skim and a deep dive. |
-| `prun` | Parallel delegation fan-out. The coordinating session decomposes a task into independent units that run in parallel on Agy workers, never on the coordinator or on Claude subagents, then gathers results, reviews each diff, and integrates. A unit runs on a Codex worker only when the user names Codex for it. Unit count follows the dependency graph rather than a small fixed cap. Code-writing units run in a throwaway clone with its remote removed, so workers cannot commit or push to the real repo. |
+| `prun` | Claude Code or Codex coordinates independent units on Agy by default. `/prun claude` selects headless Claude Code. Combine any named workers, as in `/prun agy claude`. The coordinator assigns tasks by fit and can request independent attempts at the same task. Workers edit disposable clones. The coordinator checks each result and diff before integration. |
 
 ## Skill Usage
 
@@ -191,7 +191,7 @@ skills/                            # Shared skills (bootstrapped to all projects
   prun/
     SKILL.md                       # Skill definition
     agents/openai.yaml             # Codex wrapper
-    scripts/                       # dispatch-task-agy.py; gather, monitor (.sh + .ps1); state recovery
+    scripts/                       # Agy, Claude, Codex and Grok dispatchers, monitor, gather and recovery
   readme-polish/
     SKILL.md                       # Audit + rewrite a GitHub README with modern patterns
     agents/openai.yaml             # Codex wrapper

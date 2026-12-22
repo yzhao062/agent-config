@@ -62,6 +62,7 @@ STRICT_MEMBERSHIP_FLOOR = (
     "tests/test_dispatch_gemini.py",
     "tests/test_dispatch_grok.py",
     "tests/test_dispatch_task_agy.py",
+    "tests/test_dispatch_task_claude.py",
     "tests/test_dispatch_task_grok.py",
     "tests/test_dispatch_task.py",
     "tests/test_agent_models.py",
