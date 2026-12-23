@@ -107,12 +107,13 @@ Git 的全局忽略项已保存为 [git-global-ignore.txt](mac-restore-assets/gi
 
 ## Agent 配置和状态显示
 
-ac 指 agent-config，aa 指 anywhere-agents。共享规则与个人本机设置可能有意不同，恢复时先看当时版本的 `AGENTS.md` 与本机覆盖，不自动用旧模型名覆盖新设置。
+ac 指 agent-config，aa 指 anywhere-agents。恢复时按 `user/agent-models.json` 核对当前模型和 effort，保留本机覆盖。下表的历史模型名仅供查阅。
 
 | 项目 | 配置位置 | 本机值（2026-10-01 快照，后续变更另注日期） |
 | --- | --- | --- |
 | Codex CLI 默认模型 | `~/.codex/config.toml` | `model = "gpt-6-astra"`，`model_reasoning_effort = "high"` |
 | Codex 其他设置 | 同上 | `service_tier = "default"`、`project_doc_max_bytes = 262144`、`[features] fast_mode = false` |
+| Codex 上下文窗口 | `~/.codex/config.toml` 顶层，如已设置 `CODEX_HOME` 则用 `$CODEX_HOME/config.toml` | 换机时在第一个表头之前写入 `model_context_window = 400000`，已有该键就只改整数值。保留默认自动压缩。bootstrap 保留该值，回滚时删除这一行。 |
 | Codex CLI 全局权限 | `~/.codex/config.toml` 顶层 | `approval_policy = "never"`、`sandbox_mode = "danger-full-access"`。本机新会话默认 Full access，命令可以直接访问文件和网络。2026-12-20 已核对配置并用 `codex features list` 确认配置可解析。已有会话可能保留原权限。恢复自动审核时改用 `on-request`、`workspace-write` 和 `approvals_reviewer = "auto_review"`。当前会话用 `/permissions` 切换。 |
 | Claude Code effort | `~/.claude/settings.json` | `effortLevel = "xhigh"`，`env.CLAUDE_CODE_EFFORT_LEVEL = "xhigh"`；此文件没有显式 `model` |
 | Claude 状态栏 | 同上 `statusLine` | command 为 `"$HOME/.claude/hooks/_python" "$HOME/.claude/statusline.py"`，恢复 bootstrap 提供的 hook 和状态栏脚本 |
@@ -120,7 +121,9 @@ ac 指 agent-config，aa 指 anywhere-agents。共享规则与个人本机设置
 | Agy MCP 和项目设置 | `~/.gemini/config/` | 有项目配置；本轮确认 `mcp_config.json` 是 0 字节，不能据此称为已配置 MCP；按敏感配置处理 |
 | anywhere-agents 用户设置 | `~/.config/anywhere-agents/config.yaml` | 文件存在；恢复后检查共享配置与各项目覆盖 |
 
-当前共享 `AGENTS.md` 声明的 Codex 默认是 `gpt-6.1-sol / xhigh / standard`，与上述本机快照不同。本轮仅记录差异，没有修改任何模型设置，也没有断言这是误配置。桌面聊天可以另选模型，CLI 默认不能证明每个桌面聊天的实际模型。恢复后分别核对 CLI、桌面任务、项目覆盖和 `/vet` 的实际运行配置。
+2026-12-23 核验时，Codex 的 `config/read` 返回顶层整数 `400000`。用相同模型设置在本地模拟服务上新建 CLI 会话，`task_started.model_context_window` 从 258400 增至 380000，自动压缩约在 360000 触发。恢复后用新会话核对。全局设置也会把默认 500k 的模型降至 400k，上限更低的模型仍受自身上限约束。默认隔离的 Codex `/vet` 和 `/prun` 不读此配置，关闭隔离后才会继承。
+
+长对话保留更多历史时可能消耗更多额度。本机用 ChatGPT 登录。[API 长上下文费率](https://developers.openai.com/api/docs/models/gpt-6.3-astra)适用于输入超过 272000 tokens 的整次 API 请求，不能据此推算 Pro 订阅额度。
 
 VibeSignal 的 widget 由下文 LaunchAgent 启动，状态目录为 `~/.vibesignal/`。ChatGPT 的 pet 用户偏好为关闭；重新登录或重装后在应用中确认，本轮未重新检查 pet 的运行状态。
 
@@ -349,7 +352,7 @@ Rectangle 的左右半屏及 `D / F / G` 三列快捷键已再次在界面核对
 | 代码和本地资料 | 所需 repo 的 remote 正确；未推送工作、`.env`、数据和私有配置已逐项找回；不重新部署废弃 repo |
 | Python / IDE | py312 可运行；PyCharm 指向正确解释器，Terminal 字号 14，最大堆 12288 MiB；重要项目可以打开 |
 | CLI | gh、codex、claude、agy、anywhere-agents、aws、az、gcloud、twine 能运行并显示版本 |
-| 模型和 effort | CLI 默认、桌面任务、项目覆盖、共享规则和 review dispatch 分别核对，差异有记录 |
+| 模型和 effort | 对照 `user/agent-models.json` 分别核对 CLI 默认、桌面任务、项目覆盖和 review dispatch，记录差异 |
 | Consumer bootstrap | 在普通 consumer 执行成功；共享规则、所需 packs、hooks 和状态栏存在；源仓库按其规则处理 |
 | 登录和发布准备 | GitHub、AWS、Azure、GCP/ADC 逐项验证；PyPI/npm 凭据通过其管理页面或非发布方式检查 |
 | 自动更新 | 两个自建 LaunchAgent 路径有效；更新日志有新的完成记录；VibeSignal widget 能显示 |
