@@ -51,11 +51,15 @@ not because local reuse is the main product.
   already exists in a curated local bib file.
 - If a machine-added entry needs later human cleanup, leave it in the working
   bibliography until a human explicitly consolidates it.
+- Do not assume an existing working bibliography is loaded by the target. Add
+  it to the target's resource list only when that change is in scope; otherwise
+  flag the missing resource and leave a visible TODO instead of citing its keys.
 
 ## Existence Guardrail
 
-- A citation may be inserted only after its entry exists in either a curated
-  local bib file or the dedicated working bib.
+- A citation may be inserted only after its entry exists in a bibliography
+  loaded by the target, including the dedicated working bib only when that file
+  is active.
 - If canonical metadata cannot be confirmed, do not create the entry and do not
   cite the paper.
 - "Probably the right paper" is a failure case, not a usable citation.
@@ -129,7 +133,8 @@ When an exact local entry is missing and the user allows external additions:
 - prefer DOI or publisher pages, official arXiv pages, DBLP, OpenReview, ACL
   Anthology, IEEE, ACM, Springer, Nature, or equivalent canonical sources
 - verify title, author list, venue, year, and DOI or canonical URL
-- add the entry to the active working bibliography before using the cite key
+- add the entry to the working bibliography before using the cite key, and
+  insert the citation only when the target loads that bibliography
 - if the current agent cannot actually access reliable external search or
   lookup tools, do not pretend to verify; leave a visible unresolved note
 - a successful lookup means the agent can return exact metadata from a

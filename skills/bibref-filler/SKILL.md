@@ -205,9 +205,12 @@ For each submission target, pass the entry point and each touched section to
 It checks only the files named. With one declaring file, its literal
 `\bibliography{...}` and `\addbibresource{...}` paths apply to the whole set,
 relative to that file. Separately declaring documents use their own keys.
-For declarations split across files, macros or another build directory, pass
-`--bib <path>` once for each file the build actually loads. This explicit list
-replaces declaration lookup.
+Shared sections need the same resolved bibliography set across entry points.
+For macros, subfiles, scoped bibliographies, conditional resources or another
+build directory, check each target separately. Read its current `.aux` or
+`.bcf` when available and pass `--bib <path>` for each active local file.
+This list overrides bibliography lookup only. If the checker cannot determine
+which citations are live, check them against the compiled target and its log.
 
 Without declarations or with `--bib-root`, discovery only locates candidate
 keys. Confirm the build's active files before calling the keys resolved. For
