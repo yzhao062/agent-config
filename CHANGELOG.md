@@ -8,6 +8,10 @@ track what changed between runs.
 
 ### Changed
 
+- `prun` records the exit of each attempt separately from the result. A recovered monitor cannot certify partial output from a failed or unknown worker. `gather` accepts state directories for verified completion and labels a file-only wait `LANDED`.
+- `/vet` recognizes a terminal Claude failure after a lost handle even if the reviewer left a partial report.
+- Bootstrap checks the fetch before deployment. Both smoke scripts check the CLI exit and the final answer separately for each installed agent. Remote smoke also checks the installed Codex skill links.
+- Citation checks use the declared bibliography when available. The audit follows the independent reviewers who actually read the report and records missing coverage.
 - The active coordinator writes on explicit and automatic `polish` passes. Routine text takes a short path. A substantial draft can get one reading for clarity from the other primary agent before the coordinator checks the final text. This resolves the profile and `polish` authorship conflict in the writing harness map.
 
 ### Added

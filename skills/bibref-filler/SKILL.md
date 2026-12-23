@@ -87,7 +87,7 @@ Then identify:
 - whether the user wants `sparse`, `moderate`, or `heavy` citation density
 - whether the user allows externally verified additions or wants local-only
   citations
-- which local `.bib` files are the active curated bibs for this task
+- the submission entry point and the bibliography files its build loads
 - which working bib will hold machine-added entries; default to `working.bib`
   in the same directory as the active curated bibs
 
@@ -154,8 +154,8 @@ exact paper that supports the sentence.
 
 Insert a cite key only if all of these are true:
 
-- the key already exists in a local `.bib`, or you have just added it to the
-  dedicated working bib from an exact verified source
+- the key exists in a bibliography loaded by this target, including a verified
+  entry just added to the working bib if that file is active
 - the title and authors match the claim you are supporting
 - the venue and year are not materially ambiguous
 - the paper is a conservative fit for the sentence, using metadata and abstract
@@ -175,6 +175,9 @@ When a new paper passes verification:
 - keep the working bib next to the active curated bibs so the user can inspect
   new additions separately
 - record only metadata you actually verified from a canonical source
+- if the target does not load the working bib, add it to the target's resource
+  list only when that change is in scope. Otherwise flag the missing resource
+  and leave a visible TODO in place of the citation.
 
 If any key metadata remains uncertain, do not add the entry. Leave a visible
 TODO instead.
@@ -197,18 +200,22 @@ Default rules:
 
 ### 8. Validate Cite Keys After Patching
 
-After editing:
+For each submission target, pass the entry point and each touched section to
+`<python> <skill-dir>/scripts/check_cite_keys.py main.tex sections/intro.tex`.
+It checks only the files named. With one declaring file, its literal
+`\bibliography{...}` and `\addbibresource{...}` paths apply to the whole set,
+relative to that file. Separately declaring documents use their own keys.
+For declarations split across files, macros or another build directory, pass
+`--bib <path>` once for each file the build actually loads. This explicit list
+replaces declaration lookup.
 
-- run `scripts/check_cite_keys.py` on the touched source files when the repo
-  uses local `.bib` files and cite-key based markup
-- fix any unresolved keys before finishing
-- if the edit added new external entries, confirm they were added to the
-  dedicated working bib rather than mixed into curated files
-- confirm the working bib sits next to the active main bib files so the user
-  can inspect machine-added entries separately
-
-If the document is compile-sensitive or the user asks for it, also recompile
-the relevant target.
+Without declarations or with `--bib-root`, discovery only locates candidate
+keys. Confirm the build's active files before calling the keys resolved. For
+submission, compile-sensitive edits or a requested build, recompile when
+available and check the bibliography log for missing files and undefined
+citations. Report any check that could not run. Resolve missing keys or
+leave visible TODOs. Verify that new entries stayed in the separate working
+bib next to the curated files.
 
 ### 9. Leave Visible TODOs For Anything Uncertain
 

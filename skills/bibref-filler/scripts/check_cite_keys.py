@@ -15,6 +15,9 @@ CITE_RE = re.compile(
     r"\\[A-Za-z]*cite[A-Za-z]*\*?(?:\[[^\]]*\]){0,2}\{(?P<keys>[^}]*)\}",
     re.S,
 )
+BIB_RE = re.compile(
+    r"\\(bibliography|addbibresource)\b\s*(?:\[[^\]]*\]\s*)?\{([^}]*)\}"
+)
 SKIP_DIRS = {".git", ".agent-config", ".idea", "__pycache__", "node_modules"}
 
 
@@ -75,8 +78,20 @@ def load_bib_index(bib_paths: list[Path]) -> dict[str, list[Path]]:
     return index
 
 
-def extract_citations(path: Path) -> list[CitationUse]:
-    text = path.read_text(encoding="utf-8", errors="ignore")
+def declared_bibs(path: Path, text: str) -> list[Path]:
+    bibs = []
+    for command, value in BIB_RE.findall(text):
+        for name in value.split(",") if command == "bibliography" else [value]:
+            name = name.strip()
+            if not name or any(c in name for c in "\\{"):
+                raise ValueError(f"{path}: cannot resolve {value!r}. Supply --bib for each active file.")
+            if command == "bibliography" and not name.endswith(".bib"):
+                name += ".bib"
+            bibs.append((path.parent / name).resolve())
+    return bibs
+
+
+def extract_citations(path: Path, text: str) -> list[CitationUse]:
     hits: list[CitationUse] = []
     for match in CITE_RE.finditer(text):
         keys = [part.strip() for part in match.group("keys").split(",")]
@@ -96,57 +111,90 @@ def main() -> None:
         "--bib",
         action="append",
         default=[],
-        help="Explicit .bib file to include. May be passed multiple times.",
+        help="Override declarations with an explicit .bib file. Repeat for each active file.",
     )
     parser.add_argument(
         "--bib-root",
         action="append",
         default=[],
-        help="Directory to search recursively for .bib files. May be passed multiple times.",
+        help="Override declarations with a recursive discovery scan. May be repeated.",
     )
     parser.add_argument(
         "files",
         nargs="+",
-        help="One or more cite-key based source files to inspect.",
+        help="The submission entry point and any cited sections to inspect.",
     )
     args = parser.parse_args()
 
     current_dir = Path.cwd().resolve()
     project_root = find_project_root(current_dir)
 
+    explicit = bool(args.bib or args.bib_root)
     resolved_files: list[Path] = []
+    declared: dict[Path, list[Path]] = {}
     all_hits: list[CitationUse] = []
     for raw_path in args.files:
         path = resolve_user_path(raw_path, current_dir, project_root)
-        if not path.exists():
+        if not path.is_file():
             print(f"Missing file: {raw_path}", file=sys.stderr)
             sys.exit(2)
         resolved_files.append(path)
-        all_hits.extend(extract_citations(path))
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if path.suffix.lower() in {".tex", ".ltx"}:
+            # Percent escapes in a URL do not begin a TeX comment.
+            text = re.sub(r"\\(?:url|nolinkurl|path|href)\s*(?:\[[^\]\n]*\]\s*)?\{[^{}\n]*\}", "", text)
+            text = re.sub(r"(?<!\\)((?:\\\\)*)%[^\n]*", r"\1", text)
+        all_hits.extend(extract_citations(path, text))
+        if not explicit:
+            try:
+                bibs = declared_bibs(path, text)
+            except ValueError as exc:
+                parser.error(str(exc))
+            if bibs:
+                declared[path] = bibs
 
     bib_paths: list[Path] = []
     for raw_bib in args.bib:
         bib_paths.append(resolve_user_path(raw_bib, current_dir, project_root))
     for raw_root in args.bib_root:
         bib_root = resolve_user_path(raw_root, current_dir, project_root)
-        if bib_root.exists():
-            bib_paths.extend(collect_bibs_under(bib_root))
+        if not bib_root.is_dir():
+            parser.error(f"Missing bibliography directory: {bib_root}")
+        bib_paths.extend(collect_bibs_under(bib_root))
 
-    if not bib_paths:
+    if declared:
+        bib_paths = [bib for paths in declared.values() for bib in paths]
+    elif not explicit:
         for path in resolved_files:
             bib_paths.extend(collect_nearby_bibs(path, project_root))
-    if not bib_paths:
-        bib_paths.extend(collect_bibs_under(project_root))
+        if not bib_paths:
+            bib_paths.extend(collect_bibs_under(project_root))
 
-    bib_index = load_bib_index(bib_paths)
-    unresolved = [hit for hit in all_hits if hit.key not in bib_index]
+    for path in bib_paths:
+        if not path.is_file():
+            parser.error(f"Missing bibliography file: {path}")
 
+    if len(declared) > 1:
+        if any(hit.path not in declared for hit in all_hits):
+            parser.error("Multiple source bibliographies. Check each entry point with its sections separately.")
+        indexes = {path: load_bib_index(paths) for path, paths in declared.items()}
+        unresolved = [hit for hit in all_hits if hit.key not in indexes[hit.path]]
+    else:
+        bib_index = load_bib_index(bib_paths)
+        unresolved = [hit for hit in all_hits if hit.key not in bib_index]
+
+    if args.bib_root or (not declared and not explicit):
+        print("Discovery only. Check the submission entry point or pass each active file with --bib.")
+    elif declared:
+        print("Declared bibliographies:", ", ".join(str(p) for p in bib_paths))
+    else:
+        print("Explicit bibliographies:", ", ".join(str(p) for p in bib_paths))
     print(
         f"Checked {len(all_hits)} citation uses across {len(resolved_files)} file(s) "
-        f"against {len({path.resolve() for path in bib_paths if path.exists()})} bib file(s)."
+        f"against {len(set(bib_paths))} bib file(s)."
     )
     if not unresolved:
-        print("All cite keys resolved in the discovered bibliography files.")
+        print("All cite keys resolved in the checked bibliography files.")
         return
 
     print("Unresolved cite keys:")
