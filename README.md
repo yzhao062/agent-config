@@ -120,7 +120,7 @@ Claude Code and Codex can each lead a task. In Codex, use `$prun` for parallel w
 | `figure-prompt-builder` | Build copy-ready prompts for explanatory figures such as overviews, workflows, mechanisms, timelines, and conceptual illustrations, using a small bundled reference bank when helpful. |
 | `implement-review` | Cross-model review loop for staged changes. Both channels default to the other primary unless the user configures reviewers. The command `/vet agy` uses the newest model of the registry's Agy reviewer family that the Antigravity account lists, or the registry's fallback family when it lists none. Each reviewer model and effort comes from the registry, and the run records what the CLI reports it used. Every automated backend can run tests, experiments, shell commands, and network verification without interactive permission gates. It applies code, paper, and proposal review lenses, categorizes feedback, revises, and iterates. |
 | `ci-mockup-figure` | Build interactive HTML mockups of systems, methodological flowcharts, dashboards, and timelines, then capture as space-efficient figures for papers and proposals. |
-| `my-router` | Context-aware dispatcher that detects work type (papers, proposals, code, figures, citations, admin) and routes to the right domain skill. Works as the inner decision loop within superpowers' execution phase. |
+| `my-router` | Selects a workflow by action and deliverable. Project routes and specific local skills take priority. Descriptions make unlisted skills discoverable. |
 | `readme-polish` | Audit and rewrite a GitHub README using modern 2025-2026 patterns — centered header, badges, hero image, GitHub alert callouts, emoji feature bullets, collapsibles, Mermaid diagrams, tables over dense prose. Produces a README that survives a 10-second skim and a deep dive. |
 | `prun` | With personal authorization, Codex pairs Agy with headless Claude and Claude Code pairs Agy with headless Codex. The primary can add native helpers. Named pools like `/prun claude` or `/prun agy claude` replace defaults. Without opt-in, bare `/prun` keeps Agy alone. |
 
@@ -175,7 +175,7 @@ skills/                            # Shared skills (bootstrapped to all projects
   my-router/
     SKILL.md                       # Context-aware dispatcher for academic tasks
     agents/openai.yaml             # Codex wrapper
-    references/routing-table.md    # Quick-reference routing table and lens selection
+    references/routing-table.md    # Source skills, reference templates and optional workflows
   promo-poster/
     SKILL.md                       # Make a promotional poster image from HTML, drafts first
     agents/openai.yaml             # Codex wrapper

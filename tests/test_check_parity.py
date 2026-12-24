@@ -235,10 +235,13 @@ def _build_fake_tree(base: pathlib.Path):
         (ac / rel).write_text(ac_content)
         (aa / rel).write_text(aa_content)
 
-    (ac / "skills/my-router").mkdir()
-    (aa / "skills/my-router").mkdir()
-    (ac / "skills/my-router/SKILL.md").write_text("# ac router (NSF flavor)\n")
-    (aa / "skills/my-router/SKILL.md").write_text("# aa router (generic)\n")
+    for repo in (ac, aa):
+        router = repo / "skills/my-router"
+        (router / "agents").mkdir(parents=True)
+        (router / "references").mkdir()
+        (router / "SKILL.md").write_text("# Router\n")
+        (router / "agents/openai.yaml").write_text("interface: {}\n")
+        (router / "references/routing-table.md").write_text(repo.name)
 
     script_text = SCRIPT.read_text(encoding="utf-8")
     (ac / "scripts/check-parity.sh").write_text(script_text)
@@ -407,6 +410,15 @@ class CheckParityBehavior(unittest.TestCase):
             self.assertEqual(rc, 1, f"expected 1, got {rc}; output:\n{out}")
             self.assertIn("AGENTS.md", out)
             self.assertIn("DRIFT: AGENTS.md", out)
+
+    def test_router_procedure_and_wrapper_must_match(self):
+        for rel in ("SKILL.md", "agents/openai.yaml"):
+            with self.subTest(rel=rel), tempfile.TemporaryDirectory() as d:
+                ac, aa = _build_fake_tree(pathlib.Path(d))
+                (aa / "skills/my-router" / rel).write_text("changed")
+                rc, out = _run(ac, aa)
+                self.assertEqual(rc, 1, out)
+                self.assertIn(f"DRIFT: skills/my-router/{rel}", out)
 
     def test_missing_my_router_dir_exits_1(self):
         with tempfile.TemporaryDirectory() as d:

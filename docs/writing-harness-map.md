@@ -44,7 +44,7 @@ Before adding or changing anything that shapes how an agent writes, find its hom
 | | Citation audit | `agent-pack/skills/bibref-verify/` (also in `agent-config/skills/`) | on command, review the consolidated report only | actual independent reviewers selected by `/vet` |
 | | `agent-style review` CLI: deterministic checks on any file; `--polish` needs a skill host | `agent-style/packages/pypi/agent_style/cli.py`, installed with the package | on command, in any repository | any agent with a shell |
 | | `style-review` skill: semantic review and a revised copy beside the file | `agent-style/skills/style-review/` | on command, inside the `agent-style` repository only | Claude Code |
-| Polish | `/polish`, the one entry for writing: read the rules and the author's models, plan, draft from sources or rewrite each paragraph that does not read well, check content, report | `agent-pack/skills/polish/`; `skills/my-router/SKILL.md` in `agent-config` routes writing requests to it | on command, and by the profile rule on every piece of prose a person will read | active coordinator on both explicit and automatic passes |
+| Polish | `/polish`, the one entry for writing: read the rules and the author's models, plan, draft from sources or rewrite each paragraph that does not read well, check content, report | `agent-pack/skills/polish/`; `skills/my-router/references/routing-table.md` in each source identifies prose work | on command, and by the profile rule on every piece of prose a person will read | active coordinator on both explicit and automatic passes |
 | | `readme-polish`: README layout and structure | `skills/readme-polish/` | on command | any |
 | Evidence and decisions | Habit bench, House Style bench, human baseline | `agent-style/docs/bench-habit-v0.5.0.md`, `docs/bench-house-style.md`, `scripts/human-baseline/` | manual | |
 | | Defensive-writing trial, expected-utility pilot, slimming audit | `agent-config/docs/followups/2026-10-06-defensive-writing-trial.md`, `2026-10-25-eu-guidance-pilot.md`, `2026-10-18-harness-slimming-audit.md` | manual | |
@@ -92,7 +92,7 @@ Consumers add genre-specific pieces of their own. Each belongs in its repository
 
 ## December 2026 Migration
 
-[Paper and proposal feedback](followups/2026-12-23-writing-feedback.md) records the two consumer routes, usage sample and regression cases. AA and AC routers differ by design. Both projects route prose to `polish` through their local tables and composed profiles. Paper restructuring includes a local approval step. Previous paper workflows live under `internal-writing/references/retired-writing/`. The proposal project and AC each keep their own `proposal-tools/` guide, references and scripts. Keep the template markers and script pairs together. Neither directory is a skill.
+[Paper and proposal feedback](followups/2026-12-23-writing-feedback.md) records the two consumer routes, usage sample and regression cases. AA and AC share the routing procedure. Their tables reflect different skill inventories. Both projects route prose to `polish` through their local tables and composed profiles. Paper restructuring includes a local approval step. Previous paper workflows live under `internal-writing/references/retired-writing/`. The proposal project and AC each keep their own `proposal-tools/` guide, references and scripts. Keep the template markers and script pairs together. Neither directory is a skill.
 
 ## Open follow-ups
 
