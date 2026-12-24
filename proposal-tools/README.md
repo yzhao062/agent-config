@@ -1,34 +1,21 @@
----
-name: nsf-proposal-composer
-description: Compose NSF proposal outlines and section drafts from a project idea, prior proposal examples, and solicitation requirements. Use when Codex needs to choose between ecosystem-building and methodology-driven proposal families, turn a brief into a proposal structure, draft or refresh LaTeX sections, introduce an optional cross-section running example for abstract infrastructure proposals, or keep summary, aims, evaluation, and impact sections aligned during proposal writing.
----
+# Proposal Tools
 
-# NSF Proposal Composer
+Use this guide with a proposal workspace that has the matching LaTeX template. Copy the whole `proposal-tools/` directory to the project root when installing the reference skills. The scripts are siblings and the paths below are relative to this directory unless a command starts at the project root. Use the project’s own version when it already has one.
 
-## Overview
-
-Use this skill to turn an early proposal idea into a concrete NSF writing plan
-and section draft sequence. Treat `nsf-proposal-guardrail` as the compliance
-layer and this skill as the composition layer.
-
-This skill is optimized for NSF proposal structure. It can still be reused for
-other calls when explicit sponsor requirements are present in
-`<proposal-dir>/context/solicitation/`, but those requirements should override
-default NSF conventions instead of turning the skill into a generic
-multi-sponsor composer.
+For prose use `polish` when installed. The solicitation and the project's local instructions govern the structure, authorship and edit boundaries. Use `nsf-proposal-guardrail` for compliance. Treat prior examples as structural references only.
 
 Primary use case:
 
-- the user gives a core proposal concept, or Codex reads the current
+- the user gives a core proposal concept, or the agent reads the current
   introduction from an active proposal folder as the seed idea
-- Codex improves the introduction architecture so it clearly moves from
+- the agent improves the introduction architecture so it clearly moves from
   importance, to gaps or challenges, to a coherent thrust sequence
-- Codex chooses the proposal family and target structure
-- Codex generates or refreshes numbered aim files in the active proposal folder
-- Codex syncs the introduction back to the generated aims so the narrative
+- the agent chooses the proposal family and target structure
+- the agent generates or refreshes numbered aim files in the active proposal folder
+- the agent syncs the introduction back to the generated aims so the narrative
   stays aligned
 
-Treat this as a bidirectional sync skill, not a one-shot drafter:
+Choose the direction of the update from the request.
 
 - intro-framing mode: `importance -> gaps -> thrust chain`
 - early framing mode: `intro -> aims`
@@ -37,8 +24,7 @@ Treat this as a bidirectional sync skill, not a one-shot drafter:
 
 Once the proposal scaffold exists and the user wants thrust-level literature,
 technical deepening, local evaluation hooks, or figure thinking inside a single
-unit, prefer `nsf-thrust-refiner` instead of stretching this skill beyond
-structure and cross-section sync.
+unit, prefer `nsf-thrust-refiner` for technical depth.
 
 When the user wants an actual proposal-figure prompt workflow, a figure brief,
 or an outside-tool prompt pack, prefer `figure-prompt-builder`.
@@ -60,16 +46,30 @@ Read these references only as needed:
 - Intro-first narrative architecture:
   `references/intro-architecture.md`
 - Intro-to-aim sync workflow: `references/intro-aim-sync.md`
-- Edit boundaries between composer and refiner:
+- Edit boundaries between cross-section sync and aim refinement:
   `references/edit-boundaries.md`
 
-`nsf-proposal-composer` owns the default heading style for proposal sections.
-When it creates or refreshes `\section{}`, `\subsection{}`, or
-`\subsubsection{}` titles, use Title Case rather than sentence case.
+Use Title Case for section headings unless the project or solicitation specifies another style.
 
 In a multi-proposal repo, treat `proposals/` as a container. Use
 `<proposal-dir>` to mean one concrete proposal workspace such as
 `proposals/nsf-25-533-fairos`.
+
+## Scripts
+
+Run from a project root containing `template/` and `proposal-tools/`. To create a fresh workspace and scaffold its aims in one step, use an unused destination.
+
+```bash
+python proposal-tools/scripts/instantiate_proposal.py --dest proposals/example-new --family methodology-driven
+```
+
+For an existing workspace, edit the current aims in place. Only for a deliberate reset of undrafted scaffold files, use this separate command.
+
+```bash
+python proposal-tools/scripts/configure_aim_files.py --family ecosystem-building --count 3 --output-dir proposals/example-scaffold --overwrite-existing
+```
+
+The second command replaces every selected numbered file, including its `refiner:body`, and switches the active inputs. The instantiator's `--overwrite` can replace the whole set of matching workspace files. Never use either flag to sync or polish prose. A scoped body edit is not permission to regenerate files. Follow [edit boundaries](references/edit-boundaries.md) for explicit replacement requests.
 
 ## Workflow
 
@@ -146,7 +146,7 @@ markers, default to protected mode:
   `14-aim4.tex`
 - treat the `refiner:body` region as protected
 - do not rewrite a refined body unless the user explicitly asks for a
-  regenerate-from-scratch or overwrite pass
+  scoped body edit, regeneration or overwrite (see `references/edit-boundaries.md`)
 
 ### 2. Normalize The Intro Architecture
 
@@ -208,7 +208,7 @@ Typical overlays:
 - `management-plan-heavy`
 - `bpc-required`
 
-### 4. Build A Composer Plan
+### 4. Plan the Proposal
 
 Turn the user idea into a concrete writing plan before drafting prose. The plan
 should include:
@@ -226,7 +226,7 @@ should include:
 - unresolved questions that block high-quality drafting
 - recommended drafting order
 
-Keep the plan explicit. This skill should not jump directly into long prose when
+Keep the plan explicit. Avoid drafting long passages when
 the narrative frame is still unclear.
 
 ### 5. Generate Aim Files First
@@ -245,17 +245,9 @@ Default behavior:
 - use `references/major-unit-patterns.md` to infer the first-pass progression
   when the user only gives a high-level concept
 
-When the user wants files created or reset, use
-`scripts/configure_aim_files.py` to scaffold the active aim slots and sync the
-entrypoint before drafting prose into them.
-
-When the user wants a fresh working copy, use `scripts/instantiate_proposal.py`
-to copy `template/` into one proposal workspace such as
-`proposals/nsf-25-533-fairos/` before drafting.
-
-If the numbered aim files already exist and the user edits them manually, this
-skill should still be used. In that case, treat the task as a refresh pass
-rather than a fresh generation pass.
+For a fresh workspace, use the [one-step command](#scripts) with `--family`.
+Refresh an existing draft in place and keep manual edits. The separate reset
+command applies only to a deliberate reset of undrafted scaffold files.
 
 When a refresh pass runs after `nsf-thrust-refiner`, preserve the protected
 body regions by default. High-level polish belongs in the sync region and in
@@ -355,11 +347,9 @@ current aims," do not redraft the entire proposal. Limit the patch to the intro
 seed region, the pre-aim bridge, and any directly affected high-level
 enumeration.
 
-When a numbered unit file contains explicit composer/refiner markers, limit
-unit-file edits to the `composer:sync` region unless the user explicitly says
-to rewrite or overwrite the unit from scratch.
+In a marked unit file, a sync pass changes only `composer:sync`. A separate request to edit a specific passage in the protected body covers only that passage. Replacing the whole unit requires explicit authorization for that unit. Preserve unresolved tasks and coauthor restrictions.
 
-### 6. Ask Only The Questions That Change Aim Structure
+### 8. Ask Only The Questions That Change Aim Structure
 
 If the user gives only a high-level idea, ask at most the minimum needed to
 build good aim files:
@@ -371,7 +361,7 @@ build good aim files:
 
 Otherwise, infer a reasonable first pass and write the files.
 
-### 7. Escalate Only When Necessary
+### 9. Escalate Only When Necessary
 
 Ask the user concise follow-up questions only when one of these is missing:
 
@@ -384,7 +374,7 @@ Otherwise, infer a reasonable first-pass structure and draft it.
 
 ## Output Style
 
-When using this skill, prefer outputs that are easy to apply:
+Prefer outputs that are easy to apply.
 
 - a proposal family decision with short justification
 - a section outline with page budget

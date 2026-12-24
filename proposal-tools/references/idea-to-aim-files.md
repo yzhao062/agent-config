@@ -1,7 +1,7 @@
 # Idea To Aim Files
 
 Use this workflow when the user gives a core proposal concept and wants the
-composer to generate the main aim files.
+writer to generate the main aim files.
 
 ## Goal
 
@@ -69,29 +69,7 @@ evaluation rather than forcing a fourth thrust.
 
 ## Step 3: Scaffold Before Prose
 
-Use `scripts/configure_aim_files.py` when the user wants the files materialized.
-
-If no active proposal folder exists yet, first create one with
-`scripts/instantiate_proposal.py`.
-
-Recommended command pattern:
-
-```powershell
-& 'C:\Users\yuezh\miniforge3\envs\py312\python.exe' `
-  'skills\nsf-proposal-composer\scripts\configure_aim_files.py' `
-  --family methodology-driven `
-  --output-dir template `
-  --overwrite-existing
-```
-
-This command:
-
-- scaffolds the active aim files
-- comments out unused aim slots in `template/00-project-description.tex`
-- leaves the example aim files in place for collaborator reference while
-  keeping their `\input` lines commented by default
-- emits visible composer/refiner region markers so later sync passes can avoid
-  overwriting refined task-level prose
+Follow the [workspace commands](../README.md#scripts). For a new workspace, pass `--family` to `instantiate_proposal.py` so it copies the template and creates the numbered files in one step. Skip scaffolding for an existing draft. The reset command replaces whole aim files, including protected bodies. It is never part of an ordinary rewrite.
 
 ## Step 4: Draft Titles And Logic
 

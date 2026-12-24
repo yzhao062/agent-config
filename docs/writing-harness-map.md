@@ -33,6 +33,8 @@ Before adding or changing anything that shapes how an agent writes, find its hom
 | | `bibref-filler` | `agent-pack/skills/bibref-filler/`, including `scripts/check_cite_keys.py` and `references/citation-rules.md` (mirrored in `agent-config/skills/`) | on command | Claude Code, Codex |
 | Figures | Quantitative paper figures and their data-derived annotations | `skills/programmatic-figure/` in both shared repositories | on command | any |
 | | Editable explanatory figures (overview, mechanism, README) | `skills/editable-figure/` in both shared repositories | on command | any |
+| | Figure prompts and candidate small figures | `agent-pack/skills/figure-prompt-builder/` (also in `agent-config/skills/`) and `agent-pack/skills/figure-candidate-gallery/` | on command in projects with `acad-skills` | check the skill's execution requirements |
+| | HTML mockups and system diagrams | `skills/ci-mockup-figure/` in both shared repositories | on command | any |
 | Write-time checks | Banned-word gate on `Write`, `Edit`, `MultiEdit`, and shell writes | `scripts/guard.py` | every prose write | Claude Code |
 | | The same gate on `apply_patch` and shell writes | `scripts/guard.py` (`main_codex`) | every prose write | Codex, once the user trusts the hook |
 | | `agent-style` advisory, release-gated: RULE-03 from 0.6.0, RULE-A from 0.7.0, the RULE-12 and RULE-08 document profiles from 0.8.0 | `scripts/guard.py` with the installed `agent_style` package | every `Write`, `Edit`, or `MultiEdit` to prose | Claude Code only |
@@ -60,9 +62,10 @@ Before adding or changing anything that shapes how an agent writes, find its hom
 | Revision discipline and venue conventions | Revision Discipline and the venue conventions of `paper-workflow` in the composed `AGENTS.md` | none; the step 1 reading and the step 2 plan |
 | Project and genre conventions | the repository's `AGENTS.local.md` and every style source it names | none; step 1 reads them |
 | Numbers and summary sections | the House Style and Writing Defaults on figures; Paper lens item 4; the `author-voice` templates | `voice_check.py` figure, pointer, and citation ranges for an abstract or conclusion; `content_check.py` for a removed, retokenized, or added value, and the step 4 reading for a move that keeps the count |
-| Story in the abstract, introduction, and conclusion | the skill's Content and Expression; the `author-voice` templates and exemplars; Paper lens item 4 | none mechanical; the step 3 alternatives for each of the three sections |
-| Appendix scope | the appendix rule and the figure, table, and caption rule in the skill's Content and Expression; the Paper lens preamble and item 7 | none mechanical; step 2 marks what to cut, step 4 traces the tokens `content_check.py` reports as removed with a cut, and step 5 names each cut and the words saved |
-| Independent readability advice | `agent-pack/skills/polish/SKILL.md`, Choose the scope first and Independent read | `skills/polish/scripts/readability.py` in that pack, with the shared `reviewer` settings and runtime check from `agent_models.py`. The local `internal-writing/skills/polish-section` workflow uses the same Independent read step |
+| Story in the abstract, introduction, and conclusion | the skill's Content and Expression; the `author-voice` templates and exemplars; Paper lens item 4 | none mechanical; the step 3 alternatives for each of the three sections and the step 4 comparison of the title, central question, headings and scope |
+| Appendix scope | the appendix rule and the figure, table, and caption rule in the skill's Content and Expression; the Paper lens preamble and item 7 | none mechanical; step 2 marks what to cut, the writer locates the outcomes of retained comparisons in the actual destinations before cuts and checks them again in step 4, and step 5 names each cut and the words saved |
+| Page layout and related figures | `polish` step 4, Paper and Proposal lenses, `programmatic-figure` and `editable-figure` | Inspect affected pages and neighbors at final size. A failed build leaves layout unchecked. |
+| Independent readability advice | `agent-pack/skills/polish/SKILL.md`, Choose the scope first and Independent read | `skills/polish/scripts/readability.py` in that pack, with the shared `reviewer` settings and runtime check from `agent_models.py`. The paper and proposal routes enter through `polish` and share this step |
 | The edit itself | the skill's Content and Expression section and steps 3 and 4 | `agent-pack/skills/polish/scripts/content_check.py`, which reports per-file count changes for the numbers, citations, links, labels, cross-references, and math expressions it recognizes; the coordinating agent checks backing, claim strength and scope, qualifiers, and relations against the baseline by reading |
 
 ## Coverage by agent
@@ -77,14 +80,18 @@ Consumers add genre-specific pieces of their own. Each belongs in its repository
 
 | Repository | Local writing pieces |
 |---|---|
-| `internal-writing` | `polish-section`, `restructure-paper`, `submission-gate`, `rebuttal-playbook`, a paper-writing guide |
-| `NSF-Proposal-Template-Yue` | a proposal composer with its own style reference, a thrust refiner, a heading-case check, a proposal review panel |
+| `internal-writing` | `routing-table.local.md`, Manuscript Editing in `AGENTS.local.md` for structure approval and line edits, `submission-gate`, `rebuttal-playbook`, `references/paper-writing-guide.md`, `references/style-exemplars/`, a local link to the shared `editable-figure` |
+| `NSF-Proposal-Template-Yue` | `routing-table.local.md`, `AGENTS.local.md`, the figure environment rule in the local instructions, `docs/proposal-craft-guide.md`, `docs/skills-workflow.md`, `proposal-tools/README.md`, `proposal-tools/scripts/`, `proposal-tools/references/house-style.md`, `nsf-thrust-refiner`, `nsf-proposal-guardrail`, `nsf-bibref-filler`, `proposal-review-panel`, `reviews/lessons/`, the heading-case check, `md-to-docx` and `md-to-pdf` |
 | `internal-review` | peer-review and meta-review skills |
 | `Letter-` | recommendation-letter drafting |
 | `usc-slides` | deck, poster, and rehearsal-note skills |
 | `yzhao062.github.io` | social-post skills with their own style references, CV condensing, citation audit |
 | `usc-email` | reply templates |
 | others | `AGENTS.local.md` sections only |
+
+## December 2026 Migration
+
+[Paper and proposal feedback](followups/2026-12-23-writing-feedback.md) records the two consumer routes, usage sample and regression cases. AA and AC routers differ by design. Both projects route prose to `polish` through their local tables and composed profiles. Paper restructuring includes a local approval step. Previous paper workflows live under `internal-writing/references/retired-writing/`. The proposal project and AC each keep their own `proposal-tools/` guide, references and scripts. Keep the template markers and script pairs together. Neither directory is a skill.
 
 ## Open follow-ups
 

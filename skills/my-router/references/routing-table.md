@@ -23,8 +23,7 @@
 
 | Skill | Triggers on | What it does |
 |---|---|---|
-| `nsf-proposal-composer` | NSF proposal drafting | Section blueprints, aim file configuration, edit boundaries |
-| `nsf-thrust-refiner` | NSF thrust/aim polishing | Technical depth patterns, figure patterns, quality checklist |
+| `nsf-thrust-refiner` | NSF thrust or aim technical development (use `polish` for wording and voice) | Technical depth patterns, figure patterns, quality checklist |
 | `nsf-proposal-guardrail` | NSF compliance checking | Solicitation parsing, template mapping, output schema |
 | `nsf-figure-builder` | NSF-specific figures | Figure archetypes and tool selection for proposals |
 

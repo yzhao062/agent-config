@@ -45,7 +45,7 @@ Read these references only as needed:
 - outside-tool prompt packs and import flow: `references/external-handoff.md`
 - cross-model prompt design for image generation: `references/prompt-design.md`
 - relation to local proposal files when the task is still proposal-bound:
-  `../nsf-proposal-composer/references/section-blueprints.md`
+  `../../proposal-tools/references/section-blueprints.md`
 
 In a multi-project repo, use `<work-dir>` to mean the concrete workspace for
 the figure task, such as one proposal folder, one paper folder, or one slide

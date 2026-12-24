@@ -1,14 +1,13 @@
 ---
 name: nsf-thrust-refiner
-description: Refine one or more NSF thrust, aim, or study files after the initial scaffold exists. Use when Codex needs to deepen a core proposal unit with sharper gaps, local literature grounding, concrete technical measures, evaluation hooks, reviewer-facing running examples or artifact sketches, figure ideas, or visible TODO placeholders while preserving alignment with the current intro, summary, and evaluation plan.
+description: Refine one or more NSF thrust, aim, or study files after the initial scaffold exists. Use when Codex needs to deepen a core proposal unit with sharper gaps, local literature grounding, concrete technical measures, evaluation hooks, reviewer-facing running examples or artifact sketches, figure ideas, or visible TODO placeholders while preserving alignment with the current intro, summary, and evaluation plan. Wording, voice and cross-section sync go to polish when installed.
 ---
 
 # NSF Thrust Refiner
 
 ## Overview
 
-Use this skill after `nsf-proposal-composer` has already created the proposal
-frame.
+Use this skill to deepen technical content after the proposal has a structure. For voice, wording and cross-section sync, use `polish` when installed and follow the [edit boundaries](../../proposal-tools/references/edit-boundaries.md).
 
 This skill is optimized for NSF-style proposal units, but it can still refine
 non-NSF proposal sections when the surrounding call requirements have already
@@ -17,7 +16,7 @@ constraints rather than re-imposing generic NSF defaults.
 
 This skill is for unit-level refinement, not for first-pass structure:
 
-- `composer` decides the family, scaffold, and cross-section frame
+- the [proposal guide](../../proposal-tools/README.md) covers the family, scaffold and cross-section frame
 - `thrust-refiner` deepens 1-2 concrete thrusts or aims at a time
 
 Use it when the user asks for work such as:
@@ -46,10 +45,10 @@ Read these references only as needed:
 - figure planning patterns: `references/figure-patterns.md`
 - technical depth patterns: `references/technical-depth-patterns.md`
 - unit quality checklist: `references/unit-quality-checklist.md`
-- house style and example anchors from composer when needed:
-  `../nsf-proposal-composer/references/house-style.md`,
-  `../nsf-proposal-composer/references/example-anchors.md`,
-  `../nsf-proposal-composer/references/running-examples.md`
+- house style and example anchors from the proposal guide when needed:
+  `../../proposal-tools/references/house-style.md`,
+  `../../proposal-tools/references/example-anchors.md`,
+  `../../proposal-tools/references/running-examples.md`
 
 When literature grounding touches overview, motivation, or background
 paragraphs, do not let the team's own papers become the primary support for
@@ -57,9 +56,7 @@ broad field or infrastructure claims. Use external anchors first and use the
 team's own work mainly for direct technical inheritance or prior capability.
 
 When `thrust-refiner` adds or rewrites local sectioning commands such as
-`\subsection{}` or `\subsubsection{}`, inherit the heading style owned by
-`nsf-proposal-composer`: use Title Case and do not leave content words in
-sentence case.
+`\subsection{}` or `\subsubsection{}`, use Title Case unless the call specifies another style.
 
 In a multi-proposal repo, use `<proposal-dir>` to mean one concrete proposal
 workspace such as `proposals/nsf-25-533-fairos`.
@@ -227,5 +224,4 @@ When using this skill, prefer one of these outcomes:
 - a literature-grounding patch plus visible TODOs for uncertain cites
 - a figure concept with caption placeholder and integration point
 
-Keep prose aligned with the repository's existing house style. Reuse the
-function of prior examples, not their wording.
+Run the revised prose through `polish` once when installed, within the same edit boundaries. Follow the project's house style. Use examples for structure only.

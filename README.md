@@ -205,12 +205,12 @@ reference-skills/                  # Domain and personal skills (not bootstrappe
   mac-storage-audit/               # Personal Mac storage audit (agent-config only)
   nsf-bibref-filler/               # NSF-specific citation filling
   nsf-figure-builder/              # NSF-specific figure building
-  nsf-proposal-composer/           # NSF proposal section drafting
   nsf-proposal-guardrail/          # NSF compliance checking
-  nsf-thrust-refiner/              # NSF thrust polishing
+  nsf-thrust-refiner/              # Technical development of NSF thrusts and aims
   paper-to-beamer/                 # Paper to Beamer slides
   profile-intro-slides/            # Intro/profile presentations
   usc-reimbursement/               # Travel/expense claims
+proposal-tools/                    # Proposal guide, templates reference and aim scripts
 figure-references/                 # Reusable reference figures organized by visual job
   index.md                         # Annotated index with role, density, and trait labels
 scripts/

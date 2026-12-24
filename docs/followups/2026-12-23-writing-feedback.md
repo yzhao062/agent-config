@@ -1,0 +1,59 @@
+# Paper and Proposal Writing Feedback, 2026-12-23
+
+The December 23 revision moved the paper and proposal checks into the everyday writing and review paths. Tables below record the evidence and replay cases. A run on a synthetic example tests one failure mode and cannot establish how often a model will follow the instructions. See the [map](../writing-harness-map.md) for live paths.
+
+## What Was Checked
+
+The review covers November 23 through December 23, 2026, Pacific time, up to the afternoon snapshot. It draws on selected project records, revisions, review reports and filtered user feedback from local Claude Code and Codex sessions. Working copies included the December 22 changes to the paper router and section skill. Three Agy units and two Claude units reviewed separate snapshots. The coordinator checked the recommendations against local sources, including project-specific feedback notes. A transcript cannot establish that an agent followed every step of a skill. Conflicting instructions show where the routes can diverge.
+
+Before the migration, the strict AC and AA mirror check passed and both projects’ deployed skills matched their sources, excluding caches. Consumers receive the new shared files after publication and a pack refresh. The AA router differs from AC's by design. A project also reads its composed profile, local routing table and overrides. Editing AC's router alone would miss both projects. For ownership and mirror paths see the [writing harness map](../writing-harness-map.md).
+
+Evidence pointers below are relative to the two project roots. Raw transcripts and reviewer packets stay out of this repository.
+
+## Which Entries to Change
+
+On December 23 the author reported rarely invoking `restructure-paper` or `polish-section` separately and having gone a long time without using `nsf-proposal-composer`. A separate check of local transcripts found the same pattern. We counted session files with an explicit slash or dollar mention in a user turn, once per skill per file. The sample included only files with a short Chinese-language user turn in the window and skipped injected skill text and long prompts. Restored or continued sessions can repeat earlier turns. These figures measure mentions in the sample, not distinct tasks or completion rates.
+
+| Project | Session files | `vet` | `polish` | Project review panel | Each of the three named subskills |
+|---|---:|---:|---:|---:|---:|
+| Paper | 44 | 37 | 26 | 21 (`venue-review-panel`) | 0 |
+| Proposal | 27 | 16 | 4 | 4 (`proposal-review-panel`) | 0 |
+
+Claude called `restructure-paper` through its Skill tool in one paper session despite no explicit mention. After the author retired all three entry points, the paper project archived both workflows as ordinary Markdown. The proposal guide and its scripts moved to `proposal-tools/` in the template repository and in AC. Put project-wide choices in each project's `AGENTS.local.md`, editing steps in `polish`, and independent checks in the mirrored `implement-review` lenses. A proposal written from an ordinary request should receive the local guidance without a specialist invocation. Replay the priority cases with a plain-language request, then with an explicit `/polish` or `/vet` as appropriate.
+
+## First Changes
+
+| Priority and owner | Observed problem | Smallest change and replay case |
+|---|---|---|
+| P0. `agent-pack/skills/polish/SKILL.md`, appendix rule and steps 2 and 4 | On December 20 an appendix cut removed two tested conditions' results. Reviewers caught the inaccurate pointer to a supplement containing parse counts. Fixing the pointer left the results absent. A later whole-paper panel caught that second problem. See paper `docs/llm-recruitment-assessment/REVISION-ARR-2026-12-05.md`, lines 216, 225, 286 and 290, and commits `d2655e72`, `023501b5`, `29fe773c`. | For each affected comparison, open the stated destination and locate the actual outcome. Check in both directions, from the remaining methods and claims to results, and from the cut results to their surviving location or explicit reason for removal. Replay with a supplement containing counts only. Deleting the pointer must leave the missing outcome visible to the author. A redundant log can still go. |
+| P0. Paper `AGENTS.local.md`, `polish` and the AC/AA Paper lens | December 23 feedback questioned a title change and a mismatch between the section headings and the paper's central question. December 20 edits also put a term in the introduction before its definition and lost a population restriction, corrected in `9357fea1`. | Compare title, central question, contribution heads and the first sentence of each section before and after a major revision. Offer a new title separately unless the author asked to replace it. Replay with an unrequested title change, a heading about a different question and a lost population restriction. Flag all three even if the number and citation counts match. |
+| P0. Both projects’ `routing-table.local.md` files | Before migration, in the paper router, “润色摘要” selects `polish-section` and “重写摘要” selects `polish`. The section skill shares the scope decision and independent read but omits the file snapshot, comparison and style audit. The proposal router sent a voice rewrite directly to `author-voice`, whose standalone mode only reads or measures. | Route ordinary prose edits through `polish` once. Use the local read-only plan for a restructuring request. Keep section checklists, author boundaries, protected aim regions and restrictions on moving text local. Replay both abstract prompts and “把这个 aim 改成我的口吻”. Expect a baseline and a comparison for each full file rewrite, one reader at most, and no changes to a co-PI's text. On a marked aim, a voice request changes only the sync region. Suggest edits for the protected body unless the user explicitly includes it. A request to measure voice still only measures. |
+
+## P1 Paper Readability and Review
+
+| Owner | Evidence and proposed change | Replay case |
+|---|---|---|
+| `polish` and the AC/AA Paper lens | December 20, 22 and 23 feedback describes uninterrupted methods and proofs, long contribution paragraphs and readers losing the question. Try a concrete case before the formal definition, short descriptive heads at real changes of topic and a short guide to a long appendix. In `docs/agent-when-to-ask/README.md`, R20, round 26 and R21, moving a sentence unchanged resolved a repeated causal misreading. | Ask a fresh reader what the result establishes and what explains it. If adjacent sentences suggest a cause the paper never tested, try moving one before adding a caveat. Check whether the example still represents the broader claim. |
+| `agent-pack/skills/polish/SKILL.md` and the AC/AA Paper lens | December 19 to 22 requests repeatedly singled out Limitations and Ethics. The December 20 revision record, line 219, identifies duplicated process details. In `docs/auditablebench/tmlr-2026-11-30/README.md`, rounds 9 to 13 distinguish actual errors from qualifications reintroduced by review. | Keep each distinct risk, affected population, material uncertainty, mitigation and required disclosure. Cut duplicate procedure. Test that a necessary qualification survives a shorter summary and that an already deferred caveat comes back only with a concrete new reason. The existing review history already records deferrals. |
+| `polish` for layout, AC/AA `programmatic-figure` and both review lenses | December 19 to 23 paper feedback and November 25 to 26 proposal feedback describe long text blocks, clusters of figures, dense first columns, float gaps and repetitive charts. The quantitative figure skill previously checked individual placements. The editable figure skill already compares related figures. | Review the rendered spread and adjacent pages after content or float changes. Keep common colors and comparable axes. Vary the chart when the question changes, retain repeated charts where comparison benefits. Test a table-heavy appendix and a repeated comparison that should stay aligned. Use freed space for relevant evidence when the author requests a full page budget. |
+
+## P1 Proposal Writing and Delivery
+
+| Owner in the proposal project | Evidence and proposed change | Replay case |
+|---|---|---|
+| `proposal-review-panel` and `references/nsf-review-lessons.md` inside that skill | The reference restricts archive checks to NSF. The November 26 AFOSR assessment in `proposals/afosr-yip-2026-due-1009/reviews/2026-11-26-afosr-yip-full-proposal-assess/panel-report.md`, line 153, records the author's broader direction. | After independent scoring, use a comparable federal program's history as a source of questions. Keep private reviews out of reviewer packets. A single-PI early-career case can reuse a concern about feasibility while dropping an inapplicable education criterion. The actual call governs. |
+| `AGENTS.local.md`, AC/AA Proposal lens and panel Improve | The November 27 NRL decision in `proposals/nrl-baa-55-24-03-2026-due-1230/context/notes/02-story-decision-2026-11-27.md` rebuilt the story around the sponsor's question and current work. Prior work supplied credentials. Pending applications had led to unnecessary scope changes. See also the AFOSR README, line 254, and the limited scope of the craft guide, section 10. | Test a call using older terminology. Lead with what the sponsor wants to decide, show one verified relevant strength and retain every required overlap disclosure. A separate pending application alone should not trigger a renamed or narrower aim. |
+| `AGENTS.local.md` and the AC/AA Proposal lens | November 25 to 28 requests reserved space for a separate figure session. The NRL README records a handoff. AFOSR commit `673f1f25` records matching pagination after compiler alignment. The project rule protecting figure environments lived in `CLAUDE.local.md` only. | Move that choice into cross-agent local instructions. For a planned figure record its size, environment, takeaway and return path. Replace the placeholder, build with the submission settings and inspect the affected pages. Test a changed wrap environment with an unchanged caption count and a local versus submission page mismatch. |
+
+## Further Suggestions Outside P0 and P1
+
+The following two cases remain open. This migration leaves the commitment-note workflow and form-limit validation unchanged.
+
+| Owner | Evidence | Possible replay |
+|---|---|---|
+| Paper `rebuttal-playbook` | December 18 commitment-note feedback asked for a clearer contribution and less numerical detail and internal terminology. The existing reply rules already address plainness and number density. | Add a short example of a commitment note for a new decision maker. It should make sense without internal experiment labels or the prior thread and fit that venue's field. |
+| `AGENTS.local.md` for drafting, `nsf-proposal-guardrail` for validation | In `proposals/eip-cip-checks-and-balances-2026/README.md`, lines 20 to 26, word-based drafts did not fit the live character caps. The Catalyst README, line 22, records a form-specific structure. | Before drafting, record the actual field, unit, cap, required headings and allowed attachments. If the form is inaccessible, label the unknowns. Check the final pasted text. Surface conflicts with the call. Replay with a word-compliant draft that exceeds a character cap. |
+
+## What to Leave Alone
+
+Keep page counts, specific fonts, disclosure wording, exact field lengths and the use of a particular chart local to their task. Avoid hard thresholds for paragraph length, whitespace or chart diversity. Preserve uncertainty that changes the conclusion. The evidence does not justify another general ban on hedging or a new review skill. Presentation slides and administrative tasks found in the proposal folder were excluded from proposal recommendations.

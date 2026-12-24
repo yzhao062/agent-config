@@ -12,7 +12,7 @@ Build an introduction that does four jobs in order:
 3. present the central proposal claim
 4. introduce a coherent thrust sequence
 
-For this repository, `composer` should treat this as a proposal-level
+For this repository, the writer should treat this as a proposal-level
 architecture task, not a wording-only polish pass.
 
 ## Default Pattern
@@ -79,9 +79,9 @@ Before using the intro as the source of truth for aim generation, verify:
 ## Typical Prompt Patterns
 
 ```text
-使用 $nsf-proposal-composer，先优化当前 intro：第一段讲 importance，第二段提炼 gaps，再映射到 thrusts
+使用 $polish，先优化当前 intro：第一段讲 importance，第二段提炼 gaps，再映射到 thrusts
 ```
 
 ```text
-使用 $nsf-proposal-composer，检查当前 intro 的 gap-to-thrust mapping 是否顺；如果不顺，先重组框架再刷新 aims
+使用 $polish，检查当前 intro 的 gap-to-thrust mapping 是否顺；如果不顺，先重组框架再刷新 aims
 ```

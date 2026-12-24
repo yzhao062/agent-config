@@ -8,6 +8,8 @@ track what changed between runs.
 
 ### Changed
 
+- Paper reviews check the central question, title and evidence after cuts. For proposals, reviewers check sponsor fit, disclosures and final layout. Quantitative figures use a consistent visual language across related comparisons.
+- The [writing migration](docs/followups/2026-12-23-writing-feedback.md) retires `polish-section`, `restructure-paper` and `nsf-proposal-composer`. Proposal resources now live in [proposal-tools](proposal-tools/README.md).
 - `prun` records the exit of each attempt separately from the result. A recovered monitor cannot certify partial output from a failed or unknown worker. `gather` accepts state directories for verified completion and labels a file-only wait `LANDED`.
 - `/vet` recognizes a terminal Claude failure after a lost handle even if the reviewer left a partial report.
 - Bootstrap checks the fetch before deployment. Both smoke scripts check the CLI exit and the final answer separately for each installed agent. Remote smoke also checks the installed Codex skill links.
