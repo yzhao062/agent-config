@@ -66,7 +66,7 @@ If prompt keywords are ambiguous, inspect the files being worked on. Where a row
 | Files present | Likely context | Default skill |
 |---|---|---|
 | `.tex` + `.bib` in a `paper/` or manuscript directory | Paper writing | `polish` to draft or revise prose, `bibref-filler` for citations, `implement-review` (paper lens) for review |
-| `.tex` + `.bib` in a `proposal/` or `nsf/` or `grant/` directory | Proposal writing | `polish` to draft or revise prose, proposal skills for the rest (check for local `nsf-*` or `nih-*` skills first), `implement-review` (ask user which agency lens) for review |
+| `.tex` + `.bib` in a `proposal/` or `nsf/` or `grant/` directory | Proposal writing | `polish` to draft or revise prose, proposal skills for the rest (check for local `nsf-*` or `nih-*` skills first), `implement-review` for review |
 | `.py`, `.js`, `.ts`, or other code files | Code | Superpowers handles directly (brainstorm → plan → execute → verify) |
 | `.md` slides or presentation files | Presentations | `paper-to-beamer` or `deck-assembler` |
 | HTML mockups for system/dashboard figures | System figures | `ci-mockup-figure` |
@@ -87,7 +87,7 @@ Some projects declare their type in `AGENTS.local.md` or directory naming:
 1. **Local-first override** → before dispatching, scan `skills/` for any local skill that is a more specific variant of the matched skill (e.g., `nsf-bibref-filler` over shared `bibref-filler`, or `nsf-figure-builder` over shared `figure-prompt-builder`). If a local variant exists, use it instead.
 2. **If a prompt keyword matches** → invoke that skill (after applying rule 1).
 3. **If file context matches but prompt is vague** (e.g., "help me with this") → state the detected context and proposed skill, ask the user to confirm before proceeding.
-4. **If multiple skills could apply** (e.g., "review this proposal" matches both `implement-review` and local proposal skills) → use `implement-review` as the outer loop and ask the user which agency lens to apply (NSF, NIH, etc.). Load any local proposal skills as supplementary criteria.
+4. **If multiple skills could apply** (e.g., "review this proposal" matches both `implement-review` and local proposal skills) → use `implement-review` for the review and follow its Phase 1a for lens selection. Load local proposal skills as supplementary criteria.
 5. **If nothing matches** → fall through to superpowers or the active agent's normal workflow. Do not force a skill where none fits.
 
 ## Skill Lookup Order
@@ -130,7 +130,7 @@ When review is needed after domain skill execution:
 → Router detects: keyword "citations" → checks for local variant (e.g., `nsf-bibref-filler`) → if found, uses it; otherwise falls back to shared `bibref-filler`
 
 **User says:** "Review this"
-→ Router detects: staged changes exist, `.tex` files in a proposal directory → `implement-review`, asks user which agency lens (NSF, NIH, etc.)
+→ Router detects: staged changes exist, `.tex` files in a proposal directory → `implement-review`, uses the identified agency or the common proposal criteria per Phase 1a
 
 **User says:** "Make an editable PowerPoint overview figure for this proposal"
 Router selects `editable-figure`, applies the proposal context, and uses the available presentation tooling to build and inspect a native PPTX.

@@ -57,6 +57,6 @@ When the router dispatches to `implement-review`, it also selects the review len
 |---|---|---|
 | `.py`, `.js`, code files | Code | Google eng-practices, Microsoft Engineering Fundamentals |
 | `.tex`/`.bib` in paper directory | Paper | NeurIPS, ICLR, ICML, ACL review guidelines |
-| `.tex`/`.bib` in proposal directory | Proposal | Ask user which agency lens (NSF, NIH, etc.) |
+| `.tex`/`.bib` in proposal directory | Proposal | Follow `implement-review` Phase 1a for agency or common proposal criteria |
 | `.tex`/`.bib` in NIH-related directory | Proposal | NIH Simplified Peer Review Framework |
 | Mixed or unclear | General | Completeness, correctness, consistency, clarity |
