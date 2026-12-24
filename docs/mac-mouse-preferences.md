@@ -136,6 +136,7 @@ VibeSignal 的 widget 由下文 LaunchAgent 启动，状态目录为 `~/.vibesig
 | 补充恢复范围 | 位置与处理 |
 | --- | --- |
 | Codex 全局规则 | `~/.codex/AGENTS.md`；属于用户级规则，不能只恢复 repo 的 AGENTS.md。全文保留在个人备份，恢复时与最新共享规则核对 |
+| USC Outlook（2026-12-24） | 从个人备份恢复 `~/.codex/AGENTS.md` 的 `Browser use` 和 `USC Outlook in any project` 两节。App 默认内置浏览器，会话没有该入口时用已登录的 Edge。Gmail 仅补查转发正文。不用 OWA CLI。卡顿、超时或写入状态不明时停止，不重试或换客户端。用 `codex debug prompt-input` 核对两节是否都已加载。 |
 | Codex 定时任务 | `~/.codex/automations/`；本轮发现 3 项，2 项 ACTIVE、1 项 PAUSED。定义可能关联原来的聊天或项目，在应用内确认目标仍存在后再启用；不能只复制目录就认定调度已恢复 |
 | Codex 认证与本地状态 | `~/.codex/auth.json` 及本地数据库按私有数据备份，登录状态可能需重新建立；生成的运行时包可重新安装 |
 | Codex helper | `~/.local/bin/codex-code-mode-host` 与 codex 同属 standalone bundle；两个入口经 `~/.codex/packages/standalone/current/` 指向当前版本 |
