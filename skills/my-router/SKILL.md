@@ -29,6 +29,8 @@ When superpowers is not active (direct dispatch or quick task), the router works
 
 ## How Routing Works
 
+The primary also decides how to execute the chosen skill. For explicit parallel requests, complex problems, broad research or a batch of revisions, read `prun` and assess independent work even without a command. With user authorization, start useful native helpers and headless workers together when their contributions differ. Named pools replace defaults and include native helpers only on request. Preserve domain steps and local edit limits. Keep simple or tightly coupled work local. A dispatched unit or reviewer skips this decision.
+
 At dispatch time, the router checks three signals in order (keywords, file types, project structure). In a consuming repo, before applying the table below, it first merges any consumer-local routing extensions: a `routing-table.local.md` at the repo root, or a `## Routing` section in `AGENTS.local.md`. Those two files survive bootstrap, so they are where a consuming repo registers project-local skills that bootstrap would otherwise overwrite; on a keyword or file-type conflict, the local row wins.
 
 ### 1. Prompt keywords (highest priority)

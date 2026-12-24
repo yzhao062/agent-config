@@ -137,6 +137,7 @@ VibeSignal 的 widget 由下文 LaunchAgent 启动，状态目录为 `~/.vibesig
 | --- | --- |
 | Codex 全局规则 | `~/.codex/AGENTS.md`；属于用户级规则，不能只恢复 repo 的 AGENTS.md。全文保留在个人备份，恢复时与最新共享规则核对 |
 | USC Outlook（2026-12-24） | 从个人备份恢复 `~/.codex/AGENTS.md` 的 `Browser use` 和 `USC Outlook in any project` 两节。App 默认内置浏览器，会话没有该入口时用已登录的 Edge。Gmail 仅补查转发正文。不用 OWA CLI。卡顿、超时或写入状态不明时停止，不重试或换客户端。用 `codex debug prompt-input` 核对两节是否都已加载。 |
+| 并行派发（2026-12-24） | 在个人文件 `~/.codex/AGENTS.md` 和 `~/.claude/CLAUDE.md` 中各恢复一次以下授权，保留原有指令。确认 Claude 的 `autoMode.allow` 仍覆盖 `dispatch-task-agy.py` 和 `dispatch-task.sh`。用两个主代理分别检查 `skills/prun/references/routing-checks.md` 中的批量改稿和单处改字。 |
 | Codex 定时任务 | `~/.codex/automations/`；本轮发现 3 项，2 项 ACTIVE、1 项 PAUSED。定义可能关联原来的聊天或项目，在应用内确认目标仍存在后再启用；不能只复制目录就认定调度已恢复 |
 | Codex 认证与本地状态 | `~/.codex/auth.json` 及本地数据库按私有数据备份，登录状态可能需重新建立；生成的运行时包可重新安装 |
 | Codex helper | `~/.local/bin/codex-code-mode-host` 与 codex 同属 standalone bundle；两个入口经 `~/.codex/packages/standalone/current/` 指向当前版本 |
@@ -145,6 +146,11 @@ VibeSignal 的 widget 由下文 LaunchAgent 启动，状态目录为 `~/.vibesig
 | Agy 登录与工作区信任 | `~/.gemini/antigravity-cli/` 中的认证文件和 trustedWorkspaces；新机器重新登录，按所需目录设置信任范围 |
 | PyCharm MCP | IDE 的 MCP Server 已启用，Claude 用户配置中有本机 PyCharm HTTP 连接；恢复后重新获取 IDE 提供的地址，避免照搬旧端口 |
 | Codex 内置工具 | node_repl 指向 ChatGPT.app 内的运行时。marketplace/cache、computer-use notify 等路径可能随应用安装更新，交给桌面应用重新建立 |
+
+```text
+Personal delegation in projects using the shared prun routing rules
+- Only as the primary, use the current prun skill to distribute substantial independent work or useful cross-checks automatically, including broad research and batches of paper and proposal edits. I authorize native subagents and Workflows plus Agy and the other primary's headless CLI (Claude under Codex, Codex under Claude) on my subscriptions for relevant public sources, project code and my own unpublished papers and proposals, including my portions of joint drafts. Share only necessary permitted excerpts. Keep credentials, private correspondence and restricted third-party material out. Follow my explicit choices and tighter project or host limits. Workers and reviewers must not start automatic delegation.
+```
 
 这里仅记录定时任务的存放位置和状态数量，没有创建、变更或启用任何自动任务。私有备份应保留任务定义及所需本地历史；恢复后通过应用检查，而不是手写旧 thread ID 重新注册。
 

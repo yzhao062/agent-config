@@ -4,7 +4,7 @@
 Template for the follow-up turn on the draft the author picked. Send it to the
 same unit in its original working directory (PRUN_SCRATCH_CWD, which still
 holds its files). Agy and Grok also pass --continue-from its state directory;
-Codex takes a fresh turn. List only the author's changes. Delete this comment.
+Headless Codex and Claude take fresh turns. List only the author's changes. Delete this comment.
 -->
 
 The author picked your `{PICKED_FILE}` as the direction. Make a refined version with the changes below and change nothing else: same layout idea, same visual and its code, same palette.

@@ -8,6 +8,8 @@ track what changed between runs.
 
 ### Changed
 
+- With personal opt-in, the primary can split research and batch revisions across native helpers, Agy and the other primary's headless CLI. Quota breaks ties between suitable workers. Named pools still take precedence. Workers refuse nested `prun` dispatch when the worker marker reaches them.
+
 - Paper reviews check the central question, title and evidence after cuts. For proposals, reviewers check sponsor fit, disclosures and final layout. Quantitative figures use a consistent visual language across related comparisons.
 - The [writing migration](docs/followups/2026-12-23-writing-feedback.md) retires `polish-section`, `restructure-paper` and `nsf-proposal-composer`. Proposal resources now live in [proposal-tools](proposal-tools/README.md).
 - `prun` records the exit of each attempt separately from the result. A recovered monitor cannot certify partial output from a failed or unknown worker. `gather` accepts state directories for verified completion and labels a file-only wait `LANDED`.
@@ -18,7 +20,7 @@ track what changed between runs.
 
 ### Added
 
-- `/prun claude` runs headless Claude Code with the Workflow defaults for model and effort. Combine any named executors, for example `/prun agy claude`. The coordinator assigns work by task fit and can request multiple independent attempts. Batches using both Agy and Claude pass `--no-balance` to Agy to keep the two model families distinct. Bare `/prun` retains Agy's quota balancing.
+- `/prun claude` runs headless Claude Code with the Workflow defaults for model and effort. Combine any named executors, for example `/prun agy claude`. The coordinator assigns work by task fit and can request multiple independent attempts. Pairing Agy with Claude or Codex uses `--no-balance` on Agy. Agy alone retains its quota balancing.
 - The `/vet` health check reads the model record. Check 11 prints `WARN check-11 model-mismatch requested=<model>/<effort> actual=<model>/<effort>` when the last `actual=` line of `<state-dir>/review-model` says `status=mismatch`, and the round checklist has the coordinator inspect it. The user hears about a reviewer that ran on another model or effort, and a pair that the CLI's own listing shows to be one model is recorded as a comparison that `scripts/agent_models.py` has to catch up with. Before, a mismatch reached only the dispatcher's stderr, which is how 26 Agy rounds from 2026-12-18 on recorded one and no coordinator saw it. `status=unknown` and a missing record pass, and the exit code does not change.
 - `docs/followups/2026-11-27-storage-steady-state.md`: the storage plan pairs automatic eviction of stale pack slots (in the anywhere-agents composer) with a weekly growth audit. A separate trial will assess isolated Agy and Grok stores. Codex `exec` keeps its session files, because the usage snapshot reads Codex rate limits from them. `docs/mac-storage-handoff-2026-11-27.md` records the reviewed one-time cleanup that freed 53.4 GB.
 - The private `reference-skills/mac-storage-audit` gains `scripts/growth_watch.py`, a watcher that compares readable roots even when their parents scan partially. It flags growth over 5 GB, new large roots, and budget overruns. Authorized weekly runs keep eight captures in `~/.local/state/mac-storage-audit/`. Tests are in `tests/test_mac_growth_watch.py`.
