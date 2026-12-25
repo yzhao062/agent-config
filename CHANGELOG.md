@@ -8,6 +8,8 @@ track what changed between runs.
 
 ### Changed
 
+- After personal opt-in, the primary starts ready headless work and useful native helpers before waiting for results. Several Agy workers can split a batch of routine checks. The `prun` dispatch table lists workspace flags for each CLI.
+
 - Grok reviews use local evidence with web search and fetch disabled. The coordinator checks any external claims the reviewer flags.
 - The quota check in `/vet` and `prun` uses the latest valid Claude sample from the status line or VibeSignal. An explicit `CLAUDE_RL_CACHE` still selects one file.
 - `my-router` checks the requested action and output against project routes and installed skill descriptions. It distinguishes plots from diagrams and plan reviews from one-time feedback. Local instructions can specify an ordered workflow or a document to read.
