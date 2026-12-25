@@ -140,6 +140,8 @@ Before drafting the final prompt, distill a figure brief with:
 - recommended downstream generation path
 - recommended file or asset destinations
 
+For recurring objects, inspect the project's accepted figures. Resolve `editable-figure` through the normal skill lookup and read `references/visual-library.md` within that skill when available. Carry the selected role, action, orientation and visual treatment into the prompt. Give a generator an authorized image or describe the appearance in words. A local asset ID alone cannot convey the design. Keep figure-specific arrangements open during exploration. When the figure includes a results panel, carry over the plot's series names and color roles. Reserve its space for the data-driven export.
+
 This brief is the local source of truth. The prompt pack is the primary
 deliverable for downstream models.
 

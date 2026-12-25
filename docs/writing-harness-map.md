@@ -32,8 +32,8 @@ Before adding or changing anything that shapes how an agent writes, find its hom
 | | Revision discipline, research design, and venue conventions | `agent-pack/docs/paper-workflow-compact.md` | always | every agent |
 | Drafting | `author-voice`: templates, exemplars, `voice_check.py` | `agent-pack/skills/author-voice/` | through `/polish` on every paper or proposal section; by the profile rule directly only where `/polish` is absent; alone on command to read a model or measure a draft | Claude Code, Codex |
 | | `bibref-filler` | `agent-pack/skills/bibref-filler/`, including `scripts/check_cite_keys.py` and `references/citation-rules.md` (mirrored in `agent-config/skills/`) | on command | Claude Code, Codex |
-| Figures | Quantitative paper figures and their data-derived annotations | `skills/programmatic-figure/` in both shared repositories | on command | any |
-| | Editable explanatory figures (overview, mechanism, README) | `skills/editable-figure/` in both shared repositories | on command | any |
+| Figures | Quantitative figures and mixed result panels | `skills/programmatic-figure/` in both shared repositories, with `skills/editable-figure/references/default-palette.json` and `panels-and-results.md` | on command | any |
+| | Editable explanatory figures and recurring symbols, actors and objects | `skills/editable-figure/` in both shared repositories, with `references/visual-library.md` and `assets/icons/` | on command | any |
 | | Figure prompts and candidate small figures | `agent-pack/skills/figure-prompt-builder/` (also in `agent-config/skills/`) and `agent-pack/skills/figure-candidate-gallery/` | on command in projects with `acad-skills` | check the skill's execution requirements |
 | | HTML mockups and system diagrams | `skills/ci-mockup-figure/` in both shared repositories | on command | any |
 | Write-time checks | Banned-word gate on `Write`, `Edit`, `MultiEdit`, and shell writes | `scripts/guard.py` | every prose write | Claude Code |

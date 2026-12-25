@@ -8,6 +8,10 @@ track what changed between runs.
 
 ### Changed
 
+- `programmatic-figure` and `editable-figure` share navy text, blue-gray labels and matching strokes for symbols, curves and bars. The plotting examples show cutoff counts, observed seeds and consistent model colors.
+
+- `editable-figure` now includes a searchable offline library of symbols and illustrations. Use the native helper to place editable symbols in PowerPoint and keep recurring actors consistent across figures.
+
 - After personal opt-in, the primary starts ready headless work and useful native helpers before waiting for results. Several Agy workers can split a batch of routine checks. The `prun` dispatch table lists workspace flags for each CLI.
 
 - Grok reviews use local evidence with web search and fetch disabled. The coordinator checks any external claims the reviewer flags.
