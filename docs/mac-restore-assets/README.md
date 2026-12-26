@@ -15,6 +15,7 @@
 | `desktop-preferences.json` | 鼠标、窗口、字体、输入法、IDE、登录项等参考；含已标出的当前值与偏好差异 |
 | `git-global-ignore.txt` | 两条全局 ignore 规则，目标 `~/.config/git/ignore`；已有文件则合并而非覆盖 |
 | `cli-auto-update.py` | 原本机更新脚本的副本，目标 `~/.local/share/cli-auto-update/update.py` |
+| [prun-check.py](prun-check.py) | 生成合成引文和核对逐条答案。脚本本身不调用模型。 |
 | `io.github.yzhao062.cli-auto-update.plist` | 自动更新的 LaunchAgent；安装路径与 Python 解释器先核对再加载 |
 | `io.github.yzhao062.vibesignal.plist` | VibeSignal widget 的 LaunchAgent；也可由当前版本 `vibesignal install-autostart` 重建 |
 
@@ -30,6 +31,30 @@
 8. 最后加载启动项，核对更新日志，按主指南验收并确认外部备份可恢复。
 
 包清单记录观察到的状态，不代表推荐永久锁死所有版本。自动更新会使 CLI 版本继续变化。特别是 Python 3.14 的 base 与 Python 3.12 的项目环境不能混为一个解释器。
+
+## 无提示引文核查
+
+给 Codex 和 Claude 各准备一个全新的临时项目，沿用相同的共享规则和技能。确认个人偏好已加载，检查派发权限与可用额度。以下两条命令都在 `docs/mac-restore-assets/` 运行。把 `PROJECT` 换成临时项目的绝对路径，`REPLY` 换成项目外的回复文件绝对路径。遇到已有的 `sources/` 时脚本停止。
+
+```bash
+"$HOME/miniforge3/envs/py312/bin/python" prun-check.py --prepare "PROJECT"
+```
+
+在各自项目里开新会话，只发送命令打印的题目。保存最终回复为 UTF-8 文本，每条答案单独一行，格式如 `B01-1 R123 Y`。
+
+```bash
+"$HOME/miniforge3/envs/py312/bin/python" prun-check.py --check "REPLY"
+```
+
+**准确性。** 退出码为 0 表示 72 行的引文编号、匹配记录和错误类别全部一致。汇总数字另查。2026-12-26 实测两个主代理各答对 72 条。Codex 启动两个 Agy，Claude 用本地脚本复核。
+
+**派发。** 上述题目只有 12 组重复的语义对应，单人可以快速查全。这里仅借用[路由检查](../../skills/prun/references/routing-checks.md)核对原生助手、外部派发状态和实际返回结果，不套用其中十二目录任务的并发预期。满分不能证明自动派发有效。判断漏派还要用需逐篇阅读的材料，检查是否有适合交给助手的工作被遗漏，或主代理本可同时推进其他工作却一直在等。
+
+只有可分配的工作确实遗漏或无谓串行时，才在对应主代理的隔离配置里试改个人偏好。保持两组的权限、模型和工具一致，只把 `Start independent work together.` 换成以下两句，重新核对同一批材料。
+
+> Before working through a substantial batch yourself, decide whether headless workers would finish any checkable part sooner or cover it better. If so, launch those parts together with any useful native help.
+
+再试一个小任务，把同一句话同步到主页、简介和 CV，检查是否过度派发。只有新偏好能补上缺口、保持准确性且成本合理时，再换一项同类任务确认收益。结果不明确就保留原设置。
 
 ## 私有备份仍需另做
 
